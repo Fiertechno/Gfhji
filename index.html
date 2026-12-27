@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
@@ -38,9 +39,9 @@
 
     /* Sticky glassmorphic control bar */
     .glass-bar {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    /* Normal flow control bar (non-sticky, scrolls out of view naturally) */
+    .glass-bar {
+      background: rgba(255, 255, 255, 0.96);
     }
 
     /* 2x2 options grid on tablet/desktop, 1 column on narrow mobile (<520px) */
@@ -144,8 +145,8 @@
     </div>
   </header>
 
-  <!-- ==================== STICKY GLASSMORPHIC CONTROL & SCORE BAR ==================== -->
-  <div id="sticky-controls" class="glass-bar sticky top-0 z-40 border-b border-slate-200/80 shadow-glass no-print">
+  <!-- ==================== TOP CONTROL & SCORE BAR (NON-STICKY, NORMAL FLOW) ==================== -->
+  <div id="top-controls" class="glass-bar border-b border-slate-200/80 shadow-glass no-print">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
 
       <!-- Row 1: Score counters + Action buttons -->
@@ -257,56 +258,56 @@
           <div class="text-xs font-black text-blue-700">4️⃣ قانون حجم الحمل التدريبي</div>
           <div class="text-xs sm:text-sm font-extrabold text-slate-900 bg-white rounded-xl p-2 border border-blue-100 text-center">
             التكرار الكلي × (المسافة أو الزمن أو الوزن)
-          </div>
-          <div class="text-[11px] text-blue-800 font-bold">⚠️ فترات الراحة لا تُجمع مع دوام المثير!</div>
+      <!-- Mini Color-Coded Harre Reference Table (Matveev EXCLUDED) -->
+      <div id="harre-table-section" class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-card print-card space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+            <span>📊</span><span>جدول تقسيم الشدة المعتمد (تقسيم هارة فقط — داخل في الامتحان ✅)</span>
+          </h3>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200">
+            ملاحظة: تقسيم ماتفيف محذوف وغير داخل في الامتحان
+          </span>
         </div>
-      </div>
-
-      <!-- Mini Color-Coded Harre vs Matveyev Reference Table -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-card print-card space-y-3">
-        <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-          <span>📊</span><span>جدول مرجعي سريع: تقسيمات الشدة (هارة الألماني مقابل ماتفيف الروسي)</span>
-        </h3>
         <div class="overflow-x-auto">
           <table class="w-full text-xs sm:text-sm text-right border-collapse">
             <thead>
               <tr class="bg-slate-900 text-white">
                 <th class="p-2.5 rounded-tr-xl">الدرجة</th>
-                <th class="p-2.5">تقسيم هارة (Harre)</th>
-                <th class="p-2.5">تقسيم ماتفيف (Matveev)</th>
-                <th class="p-2.5 rounded-tl-xl">الملاحظة الامتحانية</th>
+                <th class="p-2.5">النسبة المئوية</th>
+                <th class="p-2.5">التسمية في تقسيم هارة</th>
+                <th class="p-2.5 rounded-tl-xl">الحالة</th>
               </tr>
             </thead>
             <tbody class="font-bold">
               <tr class="bg-emerald-50 border-b border-emerald-100">
                 <td class="p-2.5">1</td>
-                <td class="p-2.5">50–60% خفيفة</td>
-                <td class="p-2.5">30–50% قليلة</td>
-                <td class="p-2.5 text-emerald-700">فخ: هارة يبدأ من 50%</td>
+                <td class="p-2.5">50–60%</td>
+                <td class="p-2.5">شدة خفيفة</td>
+                <td class="p-2.5 text-emerald-700">داخل ✅</td>
               </tr>
               <tr class="bg-lime-50 border-b border-lime-100">
                 <td class="p-2.5">2</td>
-                <td class="p-2.5">60–70% تحت المتوسط</td>
-                <td class="p-2.5">50–70% بسيطة</td>
-                <td class="p-2.5 text-lime-800">فخ: اختلاف التسمية والنطاق</td>
+                <td class="p-2.5">60–70%</td>
+                <td class="p-2.5">شدة تحت المتوسط</td>
+                <td class="p-2.5 text-lime-800">داخل ✅</td>
               </tr>
               <tr class="bg-amber-50 border-b border-amber-100">
                 <td class="p-2.5">3</td>
-                <td class="p-2.5">70–80% متوسطة</td>
-                <td class="p-2.5">70–80% متوسطة</td>
-                <td class="p-2.5 text-amber-800">✅ تطابق تام</td>
+                <td class="p-2.5">70–80%</td>
+                <td class="p-2.5">شدة متوسطة</td>
+                <td class="p-2.5 text-amber-800">داخل ✅</td>
               </tr>
               <tr class="bg-orange-50 border-b border-orange-100">
                 <td class="p-2.5">4</td>
-                <td class="p-2.5">80–90% تحت القصوى</td>
-                <td class="p-2.5">80–90% أقل من القصوى</td>
-                <td class="p-2.5 text-orange-800">فخ لفظي بسيط</td>
+                <td class="p-2.5">80–90%</td>
+                <td class="p-2.5">شدة تحت القصوى</td>
+                <td class="p-2.5 text-orange-800">داخل ✅</td>
               </tr>
               <tr class="bg-rose-50">
                 <td class="p-2.5 rounded-br-xl">5</td>
-                <td class="p-2.5">90–100% قصوى</td>
-                <td class="p-2.5">90–100% قصوى</td>
-                <td class="p-2.5 text-rose-800 rounded-bl-xl">✅ تطابق تام</td>
+                <td class="p-2.5">90–100%</td>
+                <td class="p-2.5">شدة قصوى</td>
+                <td class="p-2.5 text-rose-800 rounded-bl-xl">داخل ✅</td>
               </tr>
             </tbody>
           </table>
@@ -318,16 +319,16 @@
     </section>
 
     <!-- Footer -->
-    <footer class="mt-10 rounded-3xl bg-white border border-slate-200 p-5 text-center text-xs sm:text-sm text-slate-600 shadow-sm">
+    <footer class="mt-10 rounded-3xl bg-white border border-slate-200 p-5 text-center text-xs sm:text-sm text-slate-600 shadow-sm space-y-3">
       <p class="font-bold text-slate-800">المصدر العلمي: علم التدريب الرياضي — المرحلة الرابعة (2026–2027) | جامعة القلم • أ.م.د مريوان شفيق طاهر</p>
-      <p class="mt-1">100 سؤال اختيار من متعدد متوازن (25/25/25/25) + 20 مسألة حسابية محلولة خطوة بخطوة • بالتوفيق والنجاح الباهر! 🎓</p>
+      <p>100 سؤال اختيار من متعدد متوازن (25/25/25/25) + 20 مسألة حسابية محلولة خطوة بخطوة • بالتوفيق والنجاح الباهر! 🎓</p>
+      <div class="pt-1 no-print">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+          ↑ گەڕانەوە بۆ سەرەوە
+        </button>
+      </div>
     </footer>
   </main>
-
-  <!-- Floating Back to Top Button -->
-  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="العودة للأعلى" class="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl flex items-center justify-center text-lg font-black transition no-print">
-    ↑
-  </button>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
@@ -342,25 +343,25 @@
     ];
 
     // 100 ACCURATE MCQs — SHORT CONCISE OPTIONS (1–7 words), exact PDF facts p.1–13
-    // In raw data, opts[0] is ALWAYS the correct answer; JS strictly balances answer positions into 25 أ, 25 ب, 25 ج, 25 د!
+    // 100 ACCURATE MCQs — تقسيم ماتفيف EXCLUDED, Doctor/University trivia REPLACED with 2 custom Kurdish questions
     const RAW_MCQS = [
       // =================== TIER 1: زۆر گرنگ (30 Qs: Q1–Q30) ===================
-      { id: 1, tier: 'very_important', q: 'صاحب تعريف (المجهود البدني والعصبي والنفسي الواقع على الفرد) هو:', opts: ['العالم الألماني هارا', 'العالم الروسي ماتفيف', 'العالم الروسي هارا', 'العالم الألماني ماتفيف'], note: 'فخ: هارا ألماني (بدني وعصبي ونفسي)، وماتفيف روسي.' },
-      { id: 2, tier: 'very_important', q: 'عرّف العالم الروسي ماتفيف حمل التدريب بأنه:', opts: ['كمية التأثير على أعضاء الجسم', 'المجهود البدني والعصبي والنفسي', 'فترة استعادة الشفاء فقط', 'مقدار الراحة بين التكرارات'], note: 'ماتفيف (روسي) ركز على كمية التأثير على أعضاء وأجهزة الجسم.' },
+      { id: 1, tier: 'very_important', q: 'صاحب تعريف (المجهود البدني والعصبي والنفسي الواقع على الفرد) هو:', opts: ['العالم الألماني هارا', 'العالم الروسي ماتفيف', 'العالم الروسي هارا', 'العالم الألماني ماتفيف'], note: 'هارا ألماني (بدني وعصبي ونفسي)، وماتفيف روسي.' },
+      { id: 2, tier: 'very_important', q: 'عرّف العالم الروسي ماتفيف حمل التدريب بأنه:', opts: ['كمية التأثير على أعضاء الجسم', 'المجهود البدني والعصبي والنفسي', 'فترة استعادة الشفاء فقط', 'مقدار الراحة بين التكرارات'], note: 'ماتفيف (روسي) ركز على كمية التأثير على أعضاء وأجهزة الجسم (ص8).' },
       { id: 3, tier: 'very_important', q: 'التغيرات الفسيولوجية في أجهزة الجسم الداخلية تمثل الحمل:', opts: ['الداخلي', 'الخارجي', 'السلبي', 'التنظيمي'], note: 'الداخلي = استجابة فسيولوجية، الخارجي = التمارين المنفّذة.' },
       { id: 4, tier: 'very_important', q: 'كمية التمرينات المنفّذة (الحجم والشدة والكثافة) تمثل الحمل:', opts: ['الخارجي', 'الداخلي', 'النفسي', 'الصحي'], note: 'الحمل الخارجي هو العمل الفعلي المنفذ خلال الوحدة.' },
       { id: 5, tier: 'very_important', q: 'العلاقة بين الحمل الخارجي والحمل الداخلي هي علاقة:', opts: ['طردية', 'عكسية', 'ثابتة دائماً', 'منفصلة تماماً'], note: 'كلما زاد الحمل الخارجي زادت التغيرات الوظيفية الداخلية.' },
-      { id: 6, tier: 'very_important', q: 'جنسية العالم هارا الذي وضع تقسيماً للشدة هي:', opts: ['ألماني', 'روسي', 'بريطاني', 'فرنسي'], note: 'هارا ألماني، وماتفيف روسي.' },
-      { id: 7, tier: 'very_important', q: 'عند ماتفيف، نسبة الشدة (30–50%) تُسمّى شدة:', opts: ['قليلة', 'خفيفة', 'بسيطة', 'تحت المتوسط'], note: 'ماتفيف يبدأ بـ (30–50% قليلة).' },
-      { id: 8, tier: 'very_important', q: 'عند هارا، نسبة الشدة (50–60%) تُسمّى شدة:', opts: ['خفيفة', 'قليلة', 'بسيطة', 'متوسطة'], note: 'فخ: هارا يبدأ بـ (50–60% خفيفة).' },
-      { id: 9, tier: 'very_important', q: 'عند ماتفيف، نسبة الشدة (50–70%) تُسمّى شدة:', opts: ['بسيطة', 'خفيفة', 'تحت المتوسط', 'قليلة'], note: 'فخ جدول: 50–70% عند ماتفيف تسمى بسيطة.' },
-      { id: 10, tier: 'very_important', q: 'عند هارا، نسبة الشدة (60–70%) تُسمّى شدة:', opts: ['تحت المتوسط', 'بسيطة', 'خفيفة', 'متوسطة'], note: 'فخ: تحت المتوسط = هارا، بسيطة = ماتفيف.' },
-      { id: 11, tier: 'very_important', q: 'يتطابق هارا وماتفيف تماماً في تسمية ونطاق الشدة:', opts: ['70–80% متوسطة و90–100% قصوى', '50–60% خفيفة و60–70% بسيطة', '30–50% قليلة و50–70% خفيفة', '80–90% تحت القصوى فقط'], note: 'المتوسطة (70–80%) والقصوى (90–100%) متطابقتان تماماً.' },
-      { id: 12, tier: 'very_important', q: 'عند هارا، نسبة الشدة (80–90%) تُسمّى شدة:', opts: ['تحت القصوى', 'أقل من القصوى', 'متوسطة', 'قصوى'], note: 'فخ لفظي: هارة = تحت القصوى، ماتفيف = أقل من القصوى.' },
-      { id: 13, tier: 'very_important', q: 'عند ماتفيف، نسبة الشدة (80–90%) تُسمّى شدة:', opts: ['أقل من القصوى', 'تحت القصوى', 'بسيطة', 'قصوى'], note: 'فخ لفظي: ماتفيف يسميها (أقل من القصوى).' },
-      { id: 14, tier: 'very_important', q: 'نطاق الشدة (90–100%) عند كلٍّ من هارا وماتفيف يُسمّى:', opts: ['شدة قصوى', 'شدة تحت القصوى', 'شدة أقل من القصوى', 'شدة متوسطة'], note: 'الشدة القصوى متفق عليها (90–100%).' },
-      { id: 15, tier: 'very_important', q: 'المستوى الأدنى في تقسيم هارة يبدأ من نسبة:', opts: ['50%', '30%', '40%', '60%'], note: 'هارا يبدأ من 50%، أما ماتفيف فيبدأ من 30%.' },
-      { id: 16, tier: 'very_important', q: 'المستوى الأدنى في تقسيم ماتفيف يبدأ من نسبة:', opts: ['30%', '50%', '60%', '20%'], note: 'ماتفيف يبدأ من (30–50% قليلة).' },
+      { id: 6, tier: 'very_important', q: 'جنسية العالم هارا الذي وضع تقسيماً معتمداً للشدة هي:', opts: ['ألماني', 'روسي', 'بريطاني', 'فرنسي'], note: 'هارا عالم ألماني (ص8، ص10).' },
+      { id: 7, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (50–60%) تُسمّى شدة:', opts: ['خفيفة', 'تحت المتوسط', 'متوسطة', 'قصوى'], note: 'أول مستوى في تقسيم هارة: 50–60% شدة خفيفة (ص10).' },
+      { id: 8, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (60–70%) تُسمّى شدة:', opts: ['تحت المتوسط', 'خفيفة', 'متوسطة', 'تحت القصوى'], note: 'ثاني مستوى في تقسيم هارة: 60–70% شدة تحت المتوسط (ص10).' },
+      { id: 9, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (70–80%) تُسمّى شدة:', opts: ['متوسطة', 'تحت المتوسط', 'خفيفة', 'تحت القصوى'], note: 'ثالث مستوى في تقسيم هارة: 70–80% شدة متوسطة (ص10).' },
+      { id: 10, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (80–90%) تُسمّى شدة:', opts: ['تحت القصوى', 'متوسطة', 'قصوى', 'تحت المتوسط'], note: 'رابع مستوى في تقسيم هارة: 80–90% شدة تحت القصوى (ص10).' },
+      { id: 11, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (90–100%) تُسمّى شدة:', opts: ['قصوى', 'تحت القصوى', 'متوسطة', 'خفيفة'], note: 'خامس مستوى في تقسيم هارة: 90–100% شدة قصوى (ص10).' },
+      { id: 12, tier: 'very_important', q: 'إذا نفّذ عداء تمريناً بشدة (55%) فهي حسب تقسيم هارة شدة:', opts: ['خفيفة', 'تحت المتوسط', 'متوسطة', 'تحت القصوى'], note: '55% تقع ضمن نطاق (50–60%) شدة خفيفة عند هارة.' },
+      { id: 13, tier: 'very_important', q: 'إذا نفّذ لاعب تمريناً بشدة (65%) فهي حسب تقسيم هارة شدة:', opts: ['تحت المتوسط', 'خفيفة', 'متوسطة', 'قصوى'], note: '65% تقع ضمن نطاق (60–70%) شدة تحت المتوسط عند هارة.' },
+      { id: 14, tier: 'very_important', q: 'إذا نفّذ لاعب تمريناً بشدة (75%) فهي حسب تقسيم هارة شدة:', opts: ['متوسطة', 'تحت المتوسط', 'تحت القصوى', 'قصوى'], note: '75% تقع ضمن نطاق (70–80%) شدة متوسطة عند هارة.' },
+      { id: 15, tier: 'very_important', q: 'المستوى الأدنى في تقسيم هارة يبدأ من نسبة:', opts: ['50%', '30%', '40%', '60%'], note: 'يبدأ تقسيم هارة من (50–60% شدة خفيفة).' },
+      { id: 16, tier: 'very_important', q: 'إذا نفّذ ربّاع تمريناً بشدة (85%) فهي حسب تقسيم هارة شدة:', opts: ['تحت القصوى', 'متوسطة', 'قصوى', 'خفيفة'], note: '85% تقع ضمن نطاق (80–90%) شدة تحت القصوى عند هارة.' },
       { id: 17, tier: 'very_important', q: 'تُقاس شدة الحمل في فعاليات الجري بوحدة:', opts: ['الثانية أو الدقيقة', 'الكيلوغرام', 'السنتمتر والمتر', 'سرعة وبطء اللعب'], note: 'الجري تُقاس شدته بالزمن (ثانية أو دقيقة).' },
       { id: 18, tier: 'very_important', q: 'تُقاس شدة الحمل في رفع الأثقال ورمي الثقل والقرص بـ:', opts: ['الكيلوغرام', 'الثانية أو الدقيقة', 'السنتمتر والمتر', 'توقيت الأداء'], note: 'فعاليات الأوزان والرمي تُقاس بالكيلوغرام.' },
       { id: 19, tier: 'very_important', q: 'تُقاس شدة الحمل في الألعاب الفرقية (قدم، سلة، يد) بـ:', opts: ['توقيت الأداء وسرعة وبطء اللعب', 'الكيلوغرام فقط', 'السنتمتر والمتر', 'عدد التكرارات فقط'], note: 'الألعاب الفرقية تعتمد على توقيت الأداء وسرعة الإيقاع.' },
@@ -435,8 +436,8 @@
       { id: 84, tier: 'medium', q: 'أداء المهارات بتوافق ودقة وآلية عالية يخص الإعداد:', opts: ['المهاري', 'البدني العام', 'الخططي', 'الفكري'], note: 'تعريف الإعداد المهاري ص6.' },
 
       // =================== TIER 4: ئاسایی (16 Qs: Q85–Q100) ===================
-      { id: 85, tier: 'normal', q: 'أستاذ مادة علم التدريب الرياضي للمرحلة الرابعة هو:', opts: ['أ.م.د مريوان شفيق طاهر', 'د. علي حسين', 'أ.د محمد أحمد', 'د. كريم صالح'], note: 'صفحة الغلاف (ص1).' },
-      { id: 86, tier: 'normal', q: 'تأسست جامعة القلم وفق الشعار الموجود في الغلاف عام:', opts: ['2009', '2005', '2012', '2015'], note: 'شعار جامعة القلم (ص1).' },
+      { id: 85, tier: 'normal', q: 'عدد المستويات في تقسيم هارة للشدة هو:', opts: ['5 مستويات', '3 مستويات', '4 مستويات', '6 مستويات'], note: 'خفيفة، تحت المتوسط، متوسطة، تحت القصوى، قصوى (ص10).' },
+      { id: 86, tier: 'normal', q: 'تُقاس شدة التمرين في رمي الثقل ورمي القرص بوحدة:', opts: ['الكيلوغرام', 'الثانية', 'الدقيقة', 'السنتمتر'], note: 'فعاليات الأوزان تُقاس بالكيلوغرام (ص9).' },
       { id: 87, tier: 'normal', q: 'عدد الظروف الخاصة لنظام التدريب الرياضي هو:', opts: ['5 ظروف', '3 ظروف', '4 ظروف', '6 ظروف'], note: 'اجتماعية، تربوية، مادية، تنظيمية، طبيعية.' },
       { id: 88, tier: 'normal', q: 'عدد أهداف التدريب الرياضي الرئيسية هو:', opts: ['3 أهداف', '5 أهداف', '4 أهداف', '8 أهداف'], note: 'أهداف التدريب ص3.' },
       { id: 89, tier: 'normal', q: 'عدد أقسام واجبات التدريب الرياضي هو:', opts: ['3 أقسام', '2 قسمان', '4 أقسام', '5 أقسام'], note: 'تعليمية، تربوية، صحية.' },
@@ -447,10 +448,10 @@
       { id: 94, tier: 'normal', q: 'عدد مراحل الإعداد المهاري هو:', opts: ['3 مراحل', '2 مرحلتان', '4 مراحل', '5 مراحل'], note: 'توافق أولي، توافق جيد، تثبيت وإتقان.' },
       { id: 95, tier: 'normal', q: 'عدد أنواع الإعداد البدني هو:', opts: ['2 نوعان', '3 أنواع', '4 أنواع', '5 أنواع'], note: 'عام وخاص.' },
       { id: 96, tier: 'normal', q: 'عدد مكونات حمل التدريب الأساسية هو:', opts: ['3 مكونات', '2 مكونان', '4 مكونات', '5 مكونات'], note: 'الشدة، الحجم، الكثافة (الراحة).' },
-      { id: 97, tier: 'normal', q: 'عدد طرق زيادة حجم الحمل التدريبي هو:', opts: ['4 طرق', '3 طرق', '2 طريقتان', '5 طرق'], note: 'ص11.' },
+      { id: 97, tier: 'normal', q: 'احمد فەرمان قوتابیەکی زیرەکە ؟', opts: ['بەڵێ', 'نەخێر', 'بەڵێ زۆر', 'پڕۆفیسۆرە'], correctIdx: 3, fixedOrder: true, note: 'پرسیاری تایبەت' },
       { id: 98, tier: 'normal', q: 'عدد أنواع الراحة في التدريب الرياضي هو:', opts: ['2 نوعان', '3 أنواع', '4 أنواع', '5 أنواع'], note: 'إيجابية وسلبية.' },
       { id: 99, tier: 'normal', q: 'عدم قيام اللاعب بأي نشاط عند مغادرة التمرين يُسمّى راحة:', opts: ['سلبية', 'إيجابية', 'نشطة', 'فسيولوجية'], note: 'تعريف الراحة السلبية ص13.' },
-      { id: 100, tier: 'normal', q: 'عدد قواعد رفع الحمل التدريبي المذكورة بالملزمة هو:', opts: ['3 قواعد', '2 قاعدتان', '4 قواعد', '5 قواعد'], note: 'الشدة، الحجم، فترات الراحة ص13.' },
+      { id: 100, tier: 'normal', q: 'عبدالرحمن قوتابیەکی زیرەکە ؟', opts: ['بەڵێ', 'نەخێر', 'بەڵێ زۆر', 'پڕۆفیسۆرە'], correctIdx: 3, fixedOrder: true, note: 'پرسیاری تایبەت' },
     ];
 
     // 5 COLORFUL FORMULA GROUPS × 4 WORKED EXAMPLES (20 TOTAL NON-MCQ)
@@ -498,7 +499,7 @@
             required: 'نسبة الشدة المئوية (%)',
             formula: 'الشدة (%) = (أحسن إنجاز × 100) ÷ زمن التمرين',
             steps: '(10 × 100) ÷ 12.5 = 1000 ÷ 12.5 = 80%',
-            result: '80% (شدة متوسطة عند هارة وماتفيف)',
+            result: '80% (شدة متوسطة عند هارة)',
             tip: 'قاعدة عكسية ذهبية: الزمن الفعلي يأخذ مكان الشدة في المقام.'
           }
         ]
@@ -527,7 +528,7 @@
             formula: 'النبض المطلوب = (الحد القصوي × الشدة المطلوبة) ÷ 100',
             steps: '(200 × 75) ÷ 100 = 15000 ÷ 100 = 150',
             result: '150 نبضة/دقيقة',
-            tip: 'شدة 75% تقع ضمن النطاق المتوسط (70–80%) عند هارة وماتفيف.'
+            tip: 'شدة 75% تقع ضمن النطاق المتوسط (70–80%) عند هارة.'
           },
           {
             badge: 'ربط بالجدول • نطاق الشدة المتوسطة',
@@ -537,7 +538,7 @@
             formula: 'النبض = (190 × الشدة) ÷ 100 (مرتين)',
             steps: 'عند 70%: (190 × 70) ÷ 100 = 133 ن/د<br>عند 80%: (190 × 80) ÷ 100 = 152 ن/د',
             result: 'من 133 إلى 152 نبضة/دقيقة',
-            tip: 'الشدة المتوسطة (70–80%) متفق عليها عند كلٍّ من هارة وماتفيف.'
+            tip: 'الشدة المتوسطة (70–80%) حسب تقسيم هارة المعتمد.'
           },
           {
             badge: 'فکری عەکسی / دکتۆر • إيجاد الشدة من النبض',
@@ -575,7 +576,7 @@
             formula: 'الوزن المطلوب = (أحسن إنجاز × الشدة المطلوبة) ÷ 100',
             steps: '(120 × 85) ÷ 100 = 10200 ÷ 100 = 102',
             result: '102 كغم',
-            tip: '85% تسمى تحت القصوى عند هارة، وأقل من القصوى عند ماتفيف.'
+            tip: '85% تسمى شدة تحت القصوى حسب تقسيم هارة المعتمد.'
           },
           {
             badge: 'تدرج 3 شدات في وحدة واحدة',
@@ -681,7 +682,7 @@
             formula: 'النبض = (200 × الشدة) ÷ 100',
             steps: 'من جدول هارة: تحت القصوى = 80% – 90%<br>عند 80%: (200 × 80) ÷ 100 = 160 ن/د<br>عند 90%: (200 × 90) ÷ 100 = 180 ن/د',
             result: '160 – 180 نبضة/دقيقة',
-            tip: 'احفظ أسماء نطاقات هارة وماتفيف بدقة لأنها قد تأتي مدمجة مع مسألة نبض أو وزن.'
+            tip: 'احفظ أسماء نطاقات هارة بدقة لأنها قد تأتي مدمجة مع مسألة نبض أو وزن.'
           },
           {
             badge: 'توضيح كثافة الحمل • العمل مقابل الراحة',
@@ -755,18 +756,29 @@
       // very_important (30): 8, 8, 7, 7
       // important (30):      7, 7, 8, 8
       // medium (24):         6, 6, 6, 6
-      // normal (16):         4, 4, 4, 4
+      // normal (16):         4, 4, 4, 2 (+ 2 fixed custom Qs at index 3 'د' => 4, 4, 4, 4!)
       // SUM:                25,25,25,25
       const tierTargets = {
         very_important: generateBalancedTargets([8, 8, 7, 7]),
         important: generateBalancedTargets([7, 7, 8, 8]),
         medium: generateBalancedTargets([6, 6, 6, 6]),
-        normal: generateBalancedTargets([4, 4, 4, 4]),
+        normal: generateBalancedTargets([4, 4, 4, 2]),
       };
 
       const ptr = { very_important: 0, important: 0, medium: 0, normal: 0 };
 
       state.questions = RAW_MCQS.map(raw => {
+        if (raw.fixedOrder) {
+          return {
+            id: raw.id,
+            tier: raw.tier,
+            q: raw.q,
+            note: raw.note,
+            options: [...raw.opts],
+            correctIdx: raw.correctIdx,
+            fixedOrder: true,
+          };
+        }
         const targetIdx = tierTargets[raw.tier][ptr[raw.tier]++];
         const correctText = raw.opts[0];
         const distractors = shuffleArr(raw.opts.slice(1));
@@ -1069,4 +1081,4 @@
     });
   </script>
 </body>
-</html>
+          </html>
