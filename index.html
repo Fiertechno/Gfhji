@@ -1,15 +1,15 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>علم التدريب الرياضي — المرحلة الرابعة (100 هەڵبژاردن + 20 شیکاری حیسابی)</title>
+  <title>علم التدريب الرياضي — المرحلة الرابعة (2026–2027) | جامعة القلم</title>
 
-  <!-- Google Fonts: Vazirmatn (sharp Kurdish ێ ۆ ڵ ڕ پ چ ژ گ ڤ) & Tajawal (academic Arabic) -->
+  <!-- Google Fonts: Vazirmatn (sharp Kurdish ێ ۆ ڵ ڕ پ چ ژ گ ڤ) & Cairo (crisp Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,11 +18,11 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Vazirmatn', 'Tajawal', 'system-ui', 'sans-serif'],
+            sans: ['Vazirmatn', 'Cairo', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
             card: '0 6px 24px -4px rgba(15, 23, 42, 0.08)',
-            glass: '0 10px 30px -5px rgba(15, 23, 42, 0.12)',
+            soft: '0 10px 30px -6px rgba(15, 23, 42, 0.12)',
           }
         }
       }
@@ -31,20 +31,19 @@
 
   <style>
     body {
-      font-family: 'Vazirmatn', 'Tajawal', system-ui, sans-serif;
+      font-family: 'Vazirmatn', 'Cairo', system-ui, sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
       overflow-x: hidden;
     }
 
-    /* Sticky glassmorphic control bar */
-    .glass-bar {
-    /* Normal flow control bar (non-sticky, scrolls out of view naturally) */
-    .glass-bar {
-      background: rgba(255, 255, 255, 0.96);
+    /* Strictly static (non-sticky, non-fixed) top controls bar */
+    #top-controls {
+      position: static;
+      background: #ffffff;
     }
 
-    /* 2x2 options grid on tablet/desktop, 1 column on narrow mobile (<520px) */
+    /* Responsive 2x2 options grid on tablet/desktop, 1 column on narrow mobile */
     .options-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -56,7 +55,7 @@
       }
     }
 
-    /* Smooth accordion for math toggle */
+    /* Smooth accordion for math groups */
     .math-body {
       display: grid;
       grid-template-rows: 1fr;
@@ -71,20 +70,15 @@
       overflow: hidden;
     }
 
-    /* Toast */
-    #toast {
-      transition: all 0.28s ease;
-    }
-
     /* Hide scrollbar for filter pills */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* Print A4 Optimization */
     @media print {
-      @page { size: A4; margin: 10mm; }
+      @page { size: A4; margin: 1.5cm; }
       body { background: #fff !important; color: #000 !important; font-size: 9.5pt; }
-      .no-print, #sticky-controls, #back-to-top, #toast { display: none !important; }
+      .no-print, #top-controls, #toast-inline { display: none !important; }
       .math-body.collapsed { grid-template-rows: 1fr !important; opacity: 1 !important; }
       .print-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
       .hero-banner { background: #f1f5f9 !important; color: #0f172a !important; border: 2px solid #334155 !important; }
@@ -92,16 +86,10 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-16">
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-2xl flex items-center gap-2 no-print">
-    <span id="toast-icon">✅</span>
-    <span id="toast-text">تم التحديث</span>
-  </div>
+<body class="min-h-screen pb-12">
 
   <!-- ==================== HERO HEADER ==================== -->
-  <header class="hero-banner relative overflow-hidden text-white" style="background: linear-gradient(135deg, #3730a3 0%, #6d28d9 52%, #be123c 100%);">
+  <header class="hero-banner relative overflow-hidden text-white" style="background: linear-gradient(135deg, #312e81 0%, #6d28d9 52%, #be123c 100%);">
     <div class="absolute -left-20 -top-20 w-72 h-72 rounded-full bg-white/10 blur-3xl"></div>
     <div class="absolute -right-20 -bottom-24 w-80 h-80 rounded-full bg-rose-300/20 blur-3xl"></div>
 
@@ -110,27 +98,24 @@
         <div class="space-y-2.5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
             <span>🏛️</span>
-            <span>جامعة القلم • 2009</span>
+            <span>جامعة القلم • المرحلة الرابعة • 2026–2027</span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-            علم التدريب الرياضي — المرحلة الرابعة 2026–2027
+            علم التدريب الرياضي — تاقیکردنەوەی گشتگیر
           </h1>
-          <p class="text-sm sm:text-base font-bold text-indigo-100">
-            أستاذ المادة: أ.م.د مريوان شفيق طاهر
-          </p>
           <p class="text-xs sm:text-sm text-rose-50 bg-black/15 inline-block px-3.5 py-1.5 rounded-xl border border-white/15">
-            تاقیکردنەوەی هەموو مەلزەمە بە شێوەی هەڵبژاردن + شیکاری هەنگاو بە هەنگاوی پرسیارە حیسابییەکان
+            100 هەڵبژاردنی مێشکی دکتۆر (هاوسەنگ 25/25/25/25) + 20 شیکاری حیسابی هەنگاو بە هەنگاو • تقسيم هارة فقط ✅
           </p>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2.5 text-center shrink-0">
           <div class="bg-white/15 backdrop-blur rounded-2xl px-4 py-2.5 border border-white/20">
             <div class="text-2xl font-black">100</div>
-            <div class="text-[11px] font-bold text-indigo-100">هەڵبژاردنی مێشکی دکتۆر</div>
+            <div class="text-[11px] font-bold text-indigo-100">هەڵبژاردنی کورت</div>
           </div>
           <div class="bg-white/15 backdrop-blur rounded-2xl px-4 py-2.5 border border-white/20">
             <div class="text-2xl font-black">20</div>
-            <div class="text-[11px] font-bold text-rose-100">شیکاری حیسابی تەواو</div>
+            <div class="text-[11px] font-bold text-rose-100">شیکاری حیسابی</div>
           </div>
           <div class="bg-white/15 backdrop-blur rounded-2xl px-4 py-2.5 border border-white/20">
             <div class="text-2xl font-black">4</div>
@@ -145,13 +130,18 @@
     </div>
   </header>
 
-  <!-- ==================== TOP CONTROL & SCORE BAR (NON-STICKY, NORMAL FLOW) ==================== -->
-  <div id="top-controls" class="glass-bar border-b border-slate-200/80 shadow-glass no-print">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
+  <!-- ==================== STATIC TOP CONTROL & SCORE BAR (SCROLLS OUT NATURALLY) ==================== -->
+  <section id="top-controls" class="border-b border-slate-200 shadow-soft no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+
+      <!-- Inline status message (non-floating) -->
+      <div id="toast-inline" class="hidden px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center justify-between gap-2">
+        <span id="toast-text"></span>
+        <button onclick="document.getElementById('toast-inline').classList.add('hidden')" class="text-slate-300 hover:text-white text-xs font-black">✕</button>
+      </div>
 
       <!-- Row 1: Score counters + Action buttons -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-        <!-- Score Counters -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-extrabold">
           <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">
             وەڵامدراو / المُجاب: <span id="stat-answered" class="font-black text-slate-900">0</span>/100
@@ -167,105 +157,109 @@
           </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="flex flex-wrap items-center gap-1.5">
-          <button id="btn-reveal" onclick="toggleRevealAll()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-sm">
-            پیشاندانی هەموو وەڵامەکان / إظهار الإجابات
+          <button id="btn-reveal" onclick="toggleRevealAll()" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-sm">
+            دەرخستنی هەموو وەڵامەکان
           </button>
-          <button onclick="shuffleAndBalanceAll()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white transition shadow-sm">
-            تێکەڵکردنی شوێنی وەڵامەکان / خلط الخيارات
+          <button onclick="shuffleAndBalanceAll()" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white transition shadow-sm">
+            تێکەڵکردنی وەڵامەکان
           </button>
-          <button onclick="resetQuiz()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition shadow-sm">
-            پاککردنەوە و تاقیکردنەوەی نوێ / إعادة الاختبار
+          <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition shadow-sm">
+            سڕینەوەی هەموو هەڵبژاردنەکان
           </button>
-          <button onclick="window.print()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition shadow-sm">
-            چاپکردن (A4) / طباعة
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition shadow-sm">
+            چاپکردن (A4)
           </button>
-          <a href="#math-section" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+          <a href="#math-section" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
             بەشی حیسابییەکان ↓
           </a>
         </div>
       </div>
 
-      <!-- Row 2: Filter pills + Search -->
+      <!-- Row 2: Tier filter pills + Search -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
         <div id="filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         <div class="relative w-full md:w-72 shrink-0">
           <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
-          <input id="search-input" type="text" placeholder="گەڕان / بحث في الأسئلة..." class="w-full pr-8 pl-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-xs font-bold transition" />
+          <input id="search-input" type="text" placeholder="گەڕان لە پرسیارەکاندا..." class="w-full pr-8 pl-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 focus:bg-white focus:border-indigo-500 outline-none text-xs font-bold transition" />
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-8">
 
-    <!-- Mini Distribution Badge -->
+    <!-- Live Balance Distribution Badge + Visible Count -->
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-extrabold">
         <span class="text-indigo-600">⚖️ دابەشبوونی هاوسەنگی وەڵامە ڕاستەکان:</span>
         <span id="dist-badge" class="text-slate-800 tracking-wide">أ: 25 | ب: 25 | ج: 25 | د: 25</span>
       </div>
-      <div id="visible-count-badge" class="text-xs font-bold text-slate-500">عرض 100 من أصل 100 سؤال</div>
+      <div id="visible-count-badge" class="text-xs font-bold text-slate-500">پیشاندانی 100 لە 100 پرسیار</div>
     </div>
 
-    <!-- All 100 MCQs grouped under 4 colorful banners -->
+    <!-- All 100 MCQs grouped into 4 colorful priority tiers -->
     <div id="mcq-sections-container" class="space-y-10"></div>
 
-    <!-- ==================== SECTION BELOW: NON-MCQ STEP-BY-STEP MATH ==================== -->
+    <!-- ==================== PART 2: NON-MCQ STEP-BY-STEP MATH PROBLEMS ==================== -->
     <section id="math-section" class="pt-6 space-y-6">
-      <!-- Striking Visual Divider Banner -->
+      <!-- Divider Banner -->
       <div class="rounded-3xl p-6 sm:p-8 text-white shadow-xl print-card" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #065f46 100%);">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">
           <span>🧮</span><span>شیکاری هەنگاو بە هەنگاو • نەک هەڵبژاردن</span>
         </div>
         <h2 class="text-xl sm:text-3xl font-black leading-snug">
-          بەشی دووەمی سەرەکی: پرسیارە حیسابییەکان (بە شیکاری هەنگاو بە هەنگاو — نەک هەڵبژاردن)
+          بەشی دووەم: پرسیارە حیسابییەکان (20 نموونەی شیکارکراو = 5 گروپ × 4 نموونە)
         </h2>
         <p class="text-sm sm:text-base text-slate-100 mt-2 leading-relaxed">
-          لەم بەشەدا هەموو جۆرە یاساکانی مەلزەمەکە بە ٤ نموونەی تەواو شیکارکراون (نموونەی یەکەم هەمان نموونەی مەلزەمەکەیە، و ٣ نموونەکەی تر جیاواز و عەکسین بۆ تێگەیشتنی تەواو).
+          هەر پرسیارێک بە پێنج هەنگاوی ڕوون شیکارکراوە: المعطيات، المطلوب، القانون، التعویض والحساب، الناتج النهائي + تێبینییەکی کورتی کوردی.
         </p>
       </div>
 
-      <!-- Compact Summary Formula Cheat-Card -->
+      <!-- Formula Cheat Card -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 print-card">
-        <div class="rounded-2xl p-4 bg-emerald-50 border border-emerald-200 space-y-1">
-          <div class="text-xs font-black text-emerald-700">1️⃣ قانون الزمن (تناسب عكسي)</div>
+        <div class="rounded-2xl p-4 bg-emerald-50 border border-emerald-200 space-y-1.5">
+          <div class="text-xs font-black text-emerald-800">1️⃣ قانون الزمن (تناسب عكسي)</div>
           <div class="text-xs sm:text-sm font-extrabold text-slate-900 bg-white rounded-xl p-2 border border-emerald-100 text-center">
             الزمن = (أحسن إنجاز × 100) ÷ الشدة%
           </div>
-          <div class="text-[11px] text-emerald-800 font-bold">⚠️ 100 في البسط! لأن الشدة ↓ تعني الزمن ↑</div>
+          <div class="text-[11px] text-emerald-900 font-bold">⚠️ لە کاتدا (100) لە سەرەوەیە!</div>
         </div>
 
-        <div class="rounded-2xl p-4 bg-rose-50 border border-rose-200 space-y-1">
-          <div class="text-xs font-black text-rose-700">2️⃣ قانون النبض (تناسب طردي)</div>
+        <div class="rounded-2xl p-4 bg-rose-50 border border-rose-200 space-y-1.5">
+          <div class="text-xs font-black text-rose-800">2️⃣ قانون النبض (تناسب طردي)</div>
           <div class="text-xs sm:text-sm font-extrabold text-slate-900 bg-white rounded-xl p-2 border border-rose-100 text-center">
             النبض = (الحد القصوي × الشدة%) ÷ 100
           </div>
-          <div class="text-[11px] text-rose-800 font-bold">العكسي: الشدة% = (النبض × 100) ÷ القصوي</div>
+          <div class="text-[11px] text-rose-900 font-bold">العكسي: الشدة% = (النبض × 100) ÷ القصوي</div>
         </div>
 
-        <div class="rounded-2xl p-4 bg-amber-50 border border-amber-200 space-y-1">
-          <div class="text-xs font-black text-amber-700">3️⃣ قانون المقاومة / الوزن (طردي)</div>
+        <div class="rounded-2xl p-4 bg-amber-50 border border-amber-200 space-y-1.5">
+          <div class="text-xs font-black text-amber-800">3️⃣ قانون المقاومة / الوزن (طردي)</div>
           <div class="text-xs sm:text-sm font-extrabold text-slate-900 bg-white rounded-xl p-2 border border-amber-100 text-center">
             الوزن = (أحسن إنجاز × الشدة%) ÷ 100
           </div>
-          <div class="text-[11px] text-amber-800 font-bold">العكسي: الشدة% = (المرفوع × 100) ÷ الأقصى</div>
+          <div class="text-[11px] text-amber-900 font-bold">العكسي: الشدة% = (المرفوع × 100) ÷ الأقصى</div>
         </div>
 
-        <div class="rounded-2xl p-4 bg-blue-50 border border-blue-200 space-y-1">
-          <div class="text-xs font-black text-blue-700">4️⃣ قانون حجم الحمل التدريبي</div>
+        <div class="rounded-2xl p-4 bg-blue-50 border border-blue-200 space-y-1.5">
+          <div class="text-xs font-black text-blue-800">4️⃣ قانون حجم الحمل التدريبي</div>
           <div class="text-xs sm:text-sm font-extrabold text-slate-900 bg-white rounded-xl p-2 border border-blue-100 text-center">
-            التكرار الكلي × (المسافة أو الزمن أو الوزن)
-      <!-- Mini Color-Coded Harre Reference Table (Matveev EXCLUDED) -->
-      <div id="harre-table-section" class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-card print-card space-y-3">
+            التكرار الكلي × (المسافة أو الزمن)
+          </div>
+          <div class="text-[11px] text-blue-900 font-bold">⚠️ پشوودان (الراحة) لە قەبارەدا هەژمار ناکرێت!</div>
+        </div>
+      </div>
+
+      <!-- Single-Column Clean Reference Table: تقسيم هارة للشدة فقط -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-card print-card space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-            <span>📊</span><span>جدول تقسيم الشدة المعتمد (تقسيم هارة فقط — داخل في الامتحان ✅)</span>
+            <span>📊</span><span>تقسيم هارة للشدة (فقط — داخل في الامتحان ✅)</span>
           </h3>
-          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200">
-            ملاحظة: تقسيم ماتفيف محذوف وغير داخل في الامتحان
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+            الجدول المعتمد فقط
           </span>
         </div>
         <div class="overflow-x-auto">
@@ -274,8 +268,7 @@
               <tr class="bg-slate-900 text-white">
                 <th class="p-2.5 rounded-tr-xl">الدرجة</th>
                 <th class="p-2.5">النسبة المئوية</th>
-                <th class="p-2.5">التسمية في تقسيم هارة</th>
-                <th class="p-2.5 rounded-tl-xl">الحالة</th>
+                <th class="p-2.5 rounded-tl-xl">التسمية في تقسيم هارة</th>
               </tr>
             </thead>
             <tbody class="font-bold">
@@ -283,45 +276,40 @@
                 <td class="p-2.5">1</td>
                 <td class="p-2.5">50–60%</td>
                 <td class="p-2.5">شدة خفيفة</td>
-                <td class="p-2.5 text-emerald-700">داخل ✅</td>
               </tr>
               <tr class="bg-lime-50 border-b border-lime-100">
                 <td class="p-2.5">2</td>
                 <td class="p-2.5">60–70%</td>
                 <td class="p-2.5">شدة تحت المتوسط</td>
-                <td class="p-2.5 text-lime-800">داخل ✅</td>
               </tr>
               <tr class="bg-amber-50 border-b border-amber-100">
                 <td class="p-2.5">3</td>
                 <td class="p-2.5">70–80%</td>
                 <td class="p-2.5">شدة متوسطة</td>
-                <td class="p-2.5 text-amber-800">داخل ✅</td>
               </tr>
               <tr class="bg-orange-50 border-b border-orange-100">
                 <td class="p-2.5">4</td>
                 <td class="p-2.5">80–90%</td>
                 <td class="p-2.5">شدة تحت القصوى</td>
-                <td class="p-2.5 text-orange-800">داخل ✅</td>
               </tr>
               <tr class="bg-rose-50">
                 <td class="p-2.5 rounded-br-xl">5</td>
                 <td class="p-2.5">90–100%</td>
-                <td class="p-2.5">شدة قصوى</td>
-                <td class="p-2.5 text-rose-800 rounded-bl-xl">داخل ✅</td>
+                <td class="p-2.5 rounded-bl-xl">شدة قصوى</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- 5 Colorful Formula Groups × 4 Worked Examples (20 total) -->
+      <!-- 5 Colorful Formula Groups × 4 Worked Examples -->
       <div id="math-groups-container" class="space-y-8"></div>
     </section>
 
-    <!-- Footer -->
+    <!-- ==================== FOOTER WITH INLINE BACK-TO-TOP BUTTON ==================== -->
     <footer class="mt-10 rounded-3xl bg-white border border-slate-200 p-5 text-center text-xs sm:text-sm text-slate-600 shadow-sm space-y-3">
-      <p class="font-bold text-slate-800">المصدر العلمي: علم التدريب الرياضي — المرحلة الرابعة (2026–2027) | جامعة القلم • أ.م.د مريوان شفيق طاهر</p>
-      <p>100 سؤال اختيار من متعدد متوازن (25/25/25/25) + 20 مسألة حسابية محلولة خطوة بخطوة • بالتوفيق والنجاح الباهر! 🎓</p>
+      <p class="font-bold text-slate-800">علم التدريب الرياضي — المرحلة الرابعة (2026–2027) | جامعة القلم</p>
+      <p>100 هەڵبژاردنی هاوسەنگ (25/25/25/25) + 20 نموونەی حیسابی شیکارکراو • تقسيم هارة فقط ✅</p>
       <div class="pt-1 no-print">
         <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
           ↑ گەڕانەوە بۆ سەرەوە
@@ -332,393 +320,208 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    const STORAGE_KEY = 'alqalam_sports_training_100mcq_v1';
+    // Fresh storage key so old saved states never interfere
+    const STORAGE_KEY = 'training_sci_harre_v4';
     const LETTERS = ['أ', 'ب', 'ج', 'د'];
 
     const TIERS = [
-      { id: 'very_important', label: 'زۆر گرنگ', ar: 'مهم جداً — أسئلة فخ وأولوية قصوى', count: 30, color: '#e11d48', banner: 'linear-gradient(135deg, #be123c 0%, #e11d48 60%, #fb7185 100%)', pillClass: 'bg-rose-600 text-white border-rose-600', badgeClass: 'bg-rose-100 text-rose-800 border-rose-200' },
-      { id: 'important', label: 'گرنگ', ar: 'مهم — تصنيفات ومقارنات أساسية', count: 30, color: '#d97706', banner: 'linear-gradient(135deg, #b45309 0%, #d97706 60%, #fbbf24 100%)', pillClass: 'bg-amber-600 text-white border-amber-600', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200' },
-      { id: 'medium', label: 'مامناوەند', ar: 'متوسط — تفاصيل دقيقة ومكملة', count: 24, color: '#2563eb', banner: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #60a5fa 100%)', pillClass: 'bg-blue-600 text-white border-blue-600', badgeClass: 'bg-blue-100 text-blue-800 border-blue-200' },
-      { id: 'normal', label: 'ئاسایی', ar: 'عادي — مفاهيم ومباشرات', count: 16, color: '#059669', banner: 'linear-gradient(135deg, #047857 0%, #059669 60%, #34d399 100%)', pillClass: 'bg-emerald-600 text-white border-emerald-600', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      { id: 'very_important', label: 'زۆر گرنگ', ar: 'مهم جداً — أسئلة فخ وأولوية قصوى', count: 30, banner: 'linear-gradient(135deg, #be123c 0%, #e11d48 60%, #fb7185 100%)', badgeClass: 'bg-rose-100 text-rose-800 border-rose-200' },
+      { id: 'important', label: 'گرنگ', ar: 'مهم — تصنيفات ومقارنات أساسية', count: 30, banner: 'linear-gradient(135deg, #b45309 0%, #d97706 60%, #fbbf24 100%)', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200' },
+      { id: 'medium', label: 'مامناوەند', ar: 'متوسط — تفاصيل دقيقة ومكملة', count: 24, banner: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #60a5fa 100%)', badgeClass: 'bg-blue-100 text-blue-800 border-blue-200' },
+      { id: 'normal', label: 'ئاسایی', ar: 'عادي — مفاهيم ومباشرات', count: 16, banner: 'linear-gradient(135deg, #047857 0%, #059669 60%, #34d399 100%)', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
     ];
 
-    // 100 ACCURATE MCQs — SHORT CONCISE OPTIONS (1–7 words), exact PDF facts p.1–13
-    // 100 ACCURATE MCQs — تقسيم ماتفيف EXCLUDED, Doctor/University trivia REPLACED with 2 custom Kurdish questions
+    // 100 CLEAN, BRAND-NEW MCQs — ZERO Matveev intensity divisions, Q97 & Q100 locked at د
     const RAW_MCQS = [
       // =================== TIER 1: زۆر گرنگ (30 Qs: Q1–Q30) ===================
-      { id: 1, tier: 'very_important', q: 'صاحب تعريف (المجهود البدني والعصبي والنفسي الواقع على الفرد) هو:', opts: ['العالم الألماني هارا', 'العالم الروسي ماتفيف', 'العالم الروسي هارا', 'العالم الألماني ماتفيف'], note: 'هارا ألماني (بدني وعصبي ونفسي)، وماتفيف روسي.' },
-      { id: 2, tier: 'very_important', q: 'عرّف العالم الروسي ماتفيف حمل التدريب بأنه:', opts: ['كمية التأثير على أعضاء الجسم', 'المجهود البدني والعصبي والنفسي', 'فترة استعادة الشفاء فقط', 'مقدار الراحة بين التكرارات'], note: 'ماتفيف (روسي) ركز على كمية التأثير على أعضاء وأجهزة الجسم (ص8).' },
-      { id: 3, tier: 'very_important', q: 'التغيرات الفسيولوجية في أجهزة الجسم الداخلية تمثل الحمل:', opts: ['الداخلي', 'الخارجي', 'السلبي', 'التنظيمي'], note: 'الداخلي = استجابة فسيولوجية، الخارجي = التمارين المنفّذة.' },
-      { id: 4, tier: 'very_important', q: 'كمية التمرينات المنفّذة (الحجم والشدة والكثافة) تمثل الحمل:', opts: ['الخارجي', 'الداخلي', 'النفسي', 'الصحي'], note: 'الحمل الخارجي هو العمل الفعلي المنفذ خلال الوحدة.' },
-      { id: 5, tier: 'very_important', q: 'العلاقة بين الحمل الخارجي والحمل الداخلي هي علاقة:', opts: ['طردية', 'عكسية', 'ثابتة دائماً', 'منفصلة تماماً'], note: 'كلما زاد الحمل الخارجي زادت التغيرات الوظيفية الداخلية.' },
-      { id: 6, tier: 'very_important', q: 'جنسية العالم هارا الذي وضع تقسيماً معتمداً للشدة هي:', opts: ['ألماني', 'روسي', 'بريطاني', 'فرنسي'], note: 'هارا عالم ألماني (ص8، ص10).' },
-      { id: 7, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (50–60%) تُسمّى شدة:', opts: ['خفيفة', 'تحت المتوسط', 'متوسطة', 'قصوى'], note: 'أول مستوى في تقسيم هارة: 50–60% شدة خفيفة (ص10).' },
-      { id: 8, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (60–70%) تُسمّى شدة:', opts: ['تحت المتوسط', 'خفيفة', 'متوسطة', 'تحت القصوى'], note: 'ثاني مستوى في تقسيم هارة: 60–70% شدة تحت المتوسط (ص10).' },
-      { id: 9, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (70–80%) تُسمّى شدة:', opts: ['متوسطة', 'تحت المتوسط', 'خفيفة', 'تحت القصوى'], note: 'ثالث مستوى في تقسيم هارة: 70–80% شدة متوسطة (ص10).' },
-      { id: 10, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (80–90%) تُسمّى شدة:', opts: ['تحت القصوى', 'متوسطة', 'قصوى', 'تحت المتوسط'], note: 'رابع مستوى في تقسيم هارة: 80–90% شدة تحت القصوى (ص10).' },
-      { id: 11, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (90–100%) تُسمّى شدة:', opts: ['قصوى', 'تحت القصوى', 'متوسطة', 'خفيفة'], note: 'خامس مستوى في تقسيم هارة: 90–100% شدة قصوى (ص10).' },
-      { id: 12, tier: 'very_important', q: 'إذا نفّذ عداء تمريناً بشدة (55%) فهي حسب تقسيم هارة شدة:', opts: ['خفيفة', 'تحت المتوسط', 'متوسطة', 'تحت القصوى'], note: '55% تقع ضمن نطاق (50–60%) شدة خفيفة عند هارة.' },
-      { id: 13, tier: 'very_important', q: 'إذا نفّذ لاعب تمريناً بشدة (65%) فهي حسب تقسيم هارة شدة:', opts: ['تحت المتوسط', 'خفيفة', 'متوسطة', 'قصوى'], note: '65% تقع ضمن نطاق (60–70%) شدة تحت المتوسط عند هارة.' },
-      { id: 14, tier: 'very_important', q: 'إذا نفّذ لاعب تمريناً بشدة (75%) فهي حسب تقسيم هارة شدة:', opts: ['متوسطة', 'تحت المتوسط', 'تحت القصوى', 'قصوى'], note: '75% تقع ضمن نطاق (70–80%) شدة متوسطة عند هارة.' },
-      { id: 15, tier: 'very_important', q: 'المستوى الأدنى في تقسيم هارة يبدأ من نسبة:', opts: ['50%', '30%', '40%', '60%'], note: 'يبدأ تقسيم هارة من (50–60% شدة خفيفة).' },
-      { id: 16, tier: 'very_important', q: 'إذا نفّذ ربّاع تمريناً بشدة (85%) فهي حسب تقسيم هارة شدة:', opts: ['تحت القصوى', 'متوسطة', 'قصوى', 'خفيفة'], note: '85% تقع ضمن نطاق (80–90%) شدة تحت القصوى عند هارة.' },
-      { id: 17, tier: 'very_important', q: 'تُقاس شدة الحمل في فعاليات الجري بوحدة:', opts: ['الثانية أو الدقيقة', 'الكيلوغرام', 'السنتمتر والمتر', 'سرعة وبطء اللعب'], note: 'الجري تُقاس شدته بالزمن (ثانية أو دقيقة).' },
-      { id: 18, tier: 'very_important', q: 'تُقاس شدة الحمل في رفع الأثقال ورمي الثقل والقرص بـ:', opts: ['الكيلوغرام', 'الثانية أو الدقيقة', 'السنتمتر والمتر', 'توقيت الأداء'], note: 'فعاليات الأوزان والرمي تُقاس بالكيلوغرام.' },
-      { id: 19, tier: 'very_important', q: 'تُقاس شدة الحمل في الألعاب الفرقية (قدم، سلة، يد) بـ:', opts: ['توقيت الأداء وسرعة وبطء اللعب', 'الكيلوغرام فقط', 'السنتمتر والمتر', 'عدد التكرارات فقط'], note: 'الألعاب الفرقية تعتمد على توقيت الأداء وسرعة الإيقاع.' },
-      { id: 20, tier: 'very_important', q: 'تُقاس شدة الحمل في فعاليات القفز والوثب بـ:', opts: ['مسافة الأداء بالسنتمتر والمتر', 'الثانية أو الدقيقة', 'الكيلوغرام', 'سرعة وبطء اللعب'], note: 'القفز والوثب تُقاس شدته بالمسافة (سم/م).' },
-      { id: 21, tier: 'very_important', q: 'العلاقة بين شدة الحمل وحجم الحمل هي علاقة:', opts: ['عكسية', 'طردية', 'متساوية دائماً', 'منعدمة'], note: 'كلما زادت الشدة قلّ الحجم وبالعكس.' },
-      { id: 22, tier: 'very_important', q: 'المكون الأساس أو الرئيس والعنصر الكمي في التدريب هو:', opts: ['الحجم', 'الشدة', 'الراحة السلبية', 'الكثافة'], note: 'الحجم هو المكون الكمي الرئيس لتحقيق الأداء.' },
-      { id: 23, tier: 'very_important', q: 'كلما زادت شدة التمرين التدريبي فإن:', opts: ['قلّ الحجم وزادت فترات الراحة', 'زاد الحجم وقلّت فترات الراحة', 'قلّ الحجم وقلّت فترات الراحة', 'زاد الحجم وزادت فترات الراحة'], note: 'الشدة ↑ ← الحجم ↓ والراحة ↑.' },
-      { id: 24, tier: 'very_important', q: 'تُفضّل في الراحة الإيجابية بعد تمارين القوة تمارين:', opts: ['المرونة والاسترخاء', 'الهرولة والمشي', 'الوثب العمودي', 'العدو السريع'], note: 'قاعدة مهمة: بعد القوة ← مرونة واسترخاء.' },
-      { id: 25, tier: 'very_important', q: 'تُفضّل في الراحة الإيجابية بعد تمارين السرعة تمارين:', opts: ['الهرولة والمشي', 'المرونة والاسترخاء', 'رفع الأثقال الخفيفة', 'الوقوف التام'], note: 'قاعدة مهمة: بعد السرعة ← هرولة ومشي.' },
-      { id: 26, tier: 'very_important', q: 'أثبتت التجارب العلمية أن الأفضل للاستشفاء هي الراحة:', opts: ['الإيجابية', 'السلبية', 'المنعدمة', 'النوم فقط'], note: 'الراحة الإيجابية أفضل من السلبية بالتجارب.' },
-      { id: 27, tier: 'very_important', q: 'العلاقة المتبادلة بين العمل والراحة تصف مكون:', opts: ['كثافة الحمل', 'شدة الحمل', 'حجم الحمل', 'التوافق المهاري'], note: 'كثافة الحمل متداخلة مع الراحة وتمثل علاقة العمل بالراحة.' },
-      { id: 28, tier: 'very_important', q: 'المكون المسؤول مباشرةً عن كثافة الحمل هو:', opts: ['الراحة', 'الشدة', 'الإعداد الفكري', 'الظروف المادية'], note: 'زيادة أو نقصان فترة الراحة يحدد كثافة الحمل.' },
-      { id: 29, tier: 'very_important', q: 'الترتيب الصحيح لمراحل الإعداد المهاري الثلاث هو:', opts: ['أولي ← جيد ← تثبيت وإتقان', 'جيد ← أولي ← تثبيت وإتقان', 'تثبيت ← جيد ← توافق أولي', 'أولي ← تثبيت ← توافق جيد'], note: 'تبدأ بالتوافق الأولي، ثم الجيد، ثم التثبيت والإتقان.' },
-      { id: 30, tier: 'very_important', q: 'أي قانون لحساب الشدة يضع الرقم (100) في البسط؟', opts: ['حساب الشدة بالزمن', 'حساب الشدة بالنبض', 'حساب الشدة بالمقاومة', 'حساب حجم الحمل'], note: 'فخ رياضي: في الزمن (100) في البسط والشدة في المقام.' },
+      { id: 1, tier: 'very_important', q: 'صاحب تعريف (المجهود البدني والعصبي والنفسي الواقع على الفرد) هو:', opts: ['العالم الألماني هارا', 'العالم الروسي ماتفيف', 'العالم الروسي هارا', 'العالم الألماني ماتفيف'], note: 'هارا ألماني (بدني وعصبي ونفسي) — ص8.' },
+      { id: 2, tier: 'very_important', q: 'عرّف العالم الروسي ماتفيف حمل التدريب بأنه:', opts: ['كمية التأثير على أعضاء الجسم', 'المجهود البدني والعصبي والنفسي', 'فترة استعادة الشفاء فقط', 'مقدار الراحة بين التكرارات'], note: 'التعريف من ص8 داخل — وهو يخص مفهوم حمل التدريب فقط.' },
+      { id: 3, tier: 'very_important', q: 'التغيرات الفسيولوجية في أجهزة الجسم الداخلية تمثل الحمل:', opts: ['الداخلي', 'الخارجي', 'السلبي', 'التنظيمي'], note: 'الداخلي = استجابة فسيولوجية لأجهزة الجسم (ص8).' },
+      { id: 4, tier: 'very_important', q: 'كمية التمرينات المنفّذة (الحجم والشدة والكثافة) تمثل الحمل:', opts: ['الخارجي', 'الداخلي', 'النفسي', 'الصحي'], note: 'الخارجي = العمل والتمرينات المنفذة خلال الوحدة (ص8).' },
+      { id: 5, tier: 'very_important', q: 'العلاقة بين الحمل الخارجي والحمل الداخلي هي علاقة:', opts: ['طردية', 'عكسية', 'ثابتة دائماً', 'منعدمة'], note: 'كلما زاد الحمل الخارجي زادت التغيرات الوظيفية الداخلية (ص8).' },
+      { id: 6, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (50–60%) تُسمّى شدة:', opts: ['خفيفة', 'تحت المتوسط', 'متوسطة', 'قصوى'], note: 'أول فئة في تقسيم هارة (ص10).' },
+      { id: 7, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (60–70%) تُسمّى شدة:', opts: ['تحت المتوسط', 'خفيفة', 'متوسطة', 'تحت القصوى'], note: 'ثاني فئة في تقسيم هارة (ص10).' },
+      { id: 8, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (70–80%) تُسمّى شدة:', opts: ['متوسطة', 'تحت المتوسط', 'خفيفة', 'تحت القصوى'], note: 'ثالث فئة في تقسيم هارة (ص10).' },
+      { id: 9, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (80–90%) تُسمّى شدة:', opts: ['تحت القصوى', 'متوسطة', 'قصوى', 'تحت المتوسط'], note: 'رابع فئة في تقسيم هارة (ص10).' },
+      { id: 10, tier: 'very_important', q: 'في تقسيم هارة، نسبة الشدة (90–100%) تُسمّى شدة:', opts: ['قصوى', 'تحت القصوى', 'متوسطة', 'خفيفة'], note: 'خامس فئة في تقسيم هارة (ص10).' },
+      { id: 11, tier: 'very_important', q: 'إذا نفّذ عداء تمريناً بشدة (55%) فهي حسب تقسيم هارة شدة:', opts: ['خفيفة', 'تحت المتوسط', 'متوسطة', 'تحت القصوى'], note: '55% تقع ضمن (50–60%) شدة خفيفة (ص10).' },
+      { id: 12, tier: 'very_important', q: 'إذا نفّذ لاعب تمريناً بشدة (65%) فهي حسب تقسيم هارة شدة:', opts: ['تحت المتوسط', 'خفيفة', 'متوسطة', 'قصوى'], note: '65% تقع ضمن (60–70%) شدة تحت المتوسط (ص10).' },
+      { id: 13, tier: 'very_important', q: 'إذا نفّذ لاعب تمريناً بشدة (75%) فهي حسب تقسيم هارة شدة:', opts: ['متوسطة', 'تحت المتوسط', 'تحت القصوى', 'قصوى'], note: '75% تقع ضمن (70–80%) شدة متوسطة (ص10).' },
+      { id: 14, tier: 'very_important', q: 'إذا نفّذ ربّاع تمريناً بشدة (85%) فهي حسب تقسيم هارة شدة:', opts: ['تحت القصوى', 'متوسطة', 'قصوى', 'خفيفة'], note: '85% تقع ضمن (80–90%) شدة تحت القصوى (ص10).' },
+      { id: 15, tier: 'very_important', q: 'المستوى الأدنى في تقسيم هارة للشدة يبدأ من نسبة:', opts: ['50%', '40%', '60%', '70%'], note: 'يبدأ تقسيم هارة من 50–60% شدة خفيفة (ص10).' },
+      { id: 16, tier: 'very_important', q: 'تُقاس شدة الحمل في فعاليات الجري بوحدة:', opts: ['الثانية أو الدقيقة', 'الكيلوغرام', 'السنتمتر والمتر', 'سرعة وبطء اللعب'], note: 'الجري تُقاس شدته بالزمن (ص9).' },
+      { id: 17, tier: 'very_important', q: 'تُقاس شدة الحمل في رفع الأثقال ورمي الثقل والقرص بـ:', opts: ['الكيلوغرام', 'الثانية أو الدقيقة', 'السنتمتر والمتر', 'توقيت الأداء'], note: 'فعاليات الأوزان والرمي تُقاس بالكيلوغرام (ص9).' },
+      { id: 18, tier: 'very_important', q: 'تُقاس شدة الحمل في الألعاب الفرقية (قدم، سلة، يد) بـ:', opts: ['توقيت الأداء وسرعة وبطء اللعب', 'الكيلوغرام فقط', 'السنتمتر والمتر', 'عدد التكرارات فقط'], note: 'الألعاب الفرقية تعتمد على توقيت وسرعة وبطء اللعب (ص9).' },
+      { id: 19, tier: 'very_important', q: 'تُقاس شدة الحمل في فعاليات القفز والوثب بـ:', opts: ['مسافة الأداء بالسنتمتر والمتر', 'الثانية أو الدقيقة', 'الكيلوغرام', 'سرعة وبطء اللعب'], note: 'القفز والوثب تُقاس شدته بالمسافة (ص9).' },
+      { id: 20, tier: 'very_important', q: 'العلاقة بين شدة الحمل وحجم الحمل هي علاقة:', opts: ['عكسية', 'طردية', 'متساوية دائماً', 'منعدمة'], note: 'كلما زادت الشدة قلّ الحجم وبالعكس (ص12).' },
+      { id: 21, tier: 'very_important', q: 'المكون الأساس أو الرئيس والعنصر الكمي في التدريب هو:', opts: ['الحجم', 'الشدة', 'الراحة السلبية', 'الكثافة'], note: 'الحجم هو المكون الكمي الرئيس في التدريب (ص11).' },
+      { id: 22, tier: 'very_important', q: 'كلما زادت شدة التمرين التدريبي فإن:', opts: ['قلّ الحجم وزادت فترات الراحة', 'زاد الحجم وقلّت فترات الراحة', 'قلّ الحجم وقلّت فترات الراحة', 'زاد الحجم وزادت فترات الراحة'], note: 'زيادة الشدة تقابلها قلة الحجم وزيادة الراحة (ص12).' },
+      { id: 23, tier: 'very_important', q: 'تُفضّل في الراحة الإيجابية بعد تمارين القوة تمارين:', opts: ['المرونة والاسترخاء', 'الهرولة والمشي', 'الوثب العمودي', 'العدو السريع'], note: 'بعد القوة ← مرونة واسترخاء (ص12).' },
+      { id: 24, tier: 'very_important', q: 'تُفضّل في الراحة الإيجابية بعد تمارين السرعة تمارين:', opts: ['الهرولة والمشي', 'المرونة والاسترخاء', 'رفع الأثقال الخفيفة', 'الوقوف التام'], note: 'بعد السرعة ← هرولة ومشي (ص12).' },
+      { id: 25, tier: 'very_important', q: 'أثبتت التجارب العلمية أن الأفضل للاستشفاء هي الراحة:', opts: ['الإيجابية', 'السلبية', 'المنعدمة', 'المتقطعة فقط'], note: 'الراحة الإيجابية أفضل من السلبية بالتجارب (ص12).' },
+      { id: 26, tier: 'very_important', q: 'العلاقة المتبادلة بين العمل والراحة تصف مكون:', opts: ['كثافة الحمل', 'شدة الحمل', 'حجم الحمل', 'التوافق المهاري'], note: 'كثافة الحمل = العلاقة المتبادلة بين العمل والراحة (ص13).' },
+      { id: 27, tier: 'very_important', q: 'المكون المسؤول مباشرةً عن كثافة الحمل هو:', opts: ['الراحة', 'الشدة', 'الإعداد الفكري', 'الظروف المادية'], note: 'زيادة أو نقصان فترة الراحة يحدد كثافة الحمل (ص13).' },
+      { id: 28, tier: 'very_important', q: 'الترتيب الصحيح لمراحل الإعداد المهاري الثلاث هو:', opts: ['أولي ← جيد ← تثبيت وإتقان', 'جيد ← أولي ← تثبيت وإتقان', 'تثبيت ← جيد ← توافق أولي', 'أولي ← تثبيت ← توافق جيد'], note: 'مراحل الإعداد المهاري (ص6).' },
+      { id: 29, tier: 'very_important', q: 'أي قانون لحساب الشدة يضع الرقم (100) في البسط؟', opts: ['حساب الشدة بالزمن', 'حساب الشدة بالنبض', 'حساب الشدة بالمقاومة', 'حساب حجم الحمل'], note: 'في الزمن تكون القسمة على الشدة المطلوبة (ص10).' },
+      { id: 30, tier: 'very_important', q: 'عداء أحسن إنجازه في 100م هو (12 ثا). الزمن المطلوب بشدة (80%) هو:', opts: ['15 ثانية', '9.6 ثانية', '14 ثانية', '16 ثانية'], note: '(12 × 100) ÷ 80 = 15 ثانية (مثال ص10).' },
 
       // =================== TIER 2: گرنگ (30 Qs: Q31–Q60) ===================
-      { id: 31, tier: 'important', q: 'توفير المدربين وأطباء الرياضة والحكام والإداريين من الظروف:', opts: ['التنظيمية', 'المادية', 'التربوية', 'الطبيعية'], note: 'الكوادر والمستلزمات الطبية والتحكيمية = ظروف تنظيمية.' },
-      { id: 32, tier: 'important', q: 'التدريب في المرتفعات والارتفاع عن سطح البحر من الظروف:', opts: ['الطبيعية', 'التنظيمية', 'الاجتماعية', 'المادية'], note: 'الهواء الطلق والشمس والمرتفعات = ظروف طبيعية.' },
-      { id: 33, tier: 'important', q: 'ضمان الغذاء والصحة وإعداد القاعات والملاعب والتجهيزات من الظروف:', opts: ['المادية', 'التنظيمية', 'الاجتماعية', 'التربوية'], note: 'الناحية المعيشية والمنشآت والتجهيزات = ظروف مادية.' },
-      { id: 34, tier: 'important', q: 'الطاعة والاحترام المتبادل وتقدير الجهود المبذولة من الظروف:', opts: ['التربوية', 'الاجتماعية', 'المادية', 'الطبيعية'], note: 'القواعد والأسس التربوية = ظروف تربوية.' },
-      { id: 35, tier: 'important', q: 'وضع اللاعب في البيت والمدرسة والمؤسسة العلمية من الظروف:', opts: ['الاجتماعية', 'التربوية', 'التنظيمية', 'المادية'], note: 'البيئة الأسرية والدراسية والعملية = ظروف اجتماعية.' },
-      { id: 36, tier: 'important', q: 'تقويم التشوهات القوامية واكتساب المناعة من الواجبات:', opts: ['الصحية', 'التعليمية', 'التربوية', 'الخططية'], note: 'المناعة والقوام والوعي الصحي = واجبات صحية.' },
-      { id: 37, tier: 'important', q: 'تربية الإحساس الفني والذوق والقيم الجمالية من الواجبات:', opts: ['التربوية', 'التعليمية', 'الصحية', 'البدنية'], note: 'القيم الجمالية والإحساس الفني من الواجبات التربوية الـ8.' },
-      { id: 38, tier: 'important', q: 'اكتساب التفكير المنطقي والاعتماد على النفس من الواجبات:', opts: ['التربوية', 'التعليمية', 'الصحية', 'التنظيمية'], note: 'من الواجبات التربوية الثمانية.' },
-      { id: 39, tier: 'important', q: 'تنمية الولاء للوطن والجماعة والتكيف الاجتماعي من الواجبات:', opts: ['التربوية', 'التعليمية', 'الصحية', 'البدنية'], note: 'الولاء والتكيف الاجتماعي = واجبات تربوية.' },
-      { id: 40, tier: 'important', q: 'رفع المعرفة النظرية والخططية والتحليلية من الواجبات:', opts: ['التعليمية', 'التربوية', 'الصحية', 'الطبيعية'], note: 'فخ: المعرفة النظرية والتحليلية واجب تعليمي.' },
-      { id: 41, tier: 'important', q: 'رفع كفاءة المهارات النفسية المميزة بالنشاط التخصصي واجب:', opts: ['تعليمي', 'تربوي', 'صحي', 'مادي'], note: 'فخ: وردت ضمن الواجبات التعليمية (النقطة 4).' },
-      { id: 42, tier: 'important', q: 'رفع القابلية الوظيفية للأجهزة الداخلية للفرد من الواجبات:', opts: ['التعليمية', 'التربوية', 'الصحية', 'الإدارية'], note: 'الأجهزة الداخلية والصفات البدنية = واجبات تعليمية.' },
-      { id: 43, tier: 'important', q: 'إكساب عناصر اللياقة بشكل متكامل ومتزن يُسمّى إعداداً بدنياً:', opts: ['عاماً', 'خاصاً', 'مهارياً', 'خططياً'], note: 'الإعداد البدني العام يشمل جميع عناصر اللياقة بتوازن.' },
-      { id: 44, tier: 'important', q: 'تنمية اللياقة الضرورية لنوع الرياضة التخصصية إعداد بدني:', opts: ['خاص', 'عام', 'فكري', 'نفسي'], note: 'الخاص يرتبط بالخصائص المميزة للرياضة التخصصية.' },
-      { id: 45, tier: 'important', q: 'إنجاز متطلبات النشاط بأقل جهد يعكس مفهوم الإعداد:', opts: ['البدني', 'الخططي', 'الفكري', 'التربوي'], note: 'التعريف الثاني للإعداد البدني يؤكد (بأقل جهد).' },
-      { id: 46, tier: 'important', q: 'العودة إلى الحالة الطبيعية بسرعة بعد الجهد من خصائص:', opts: ['الإعداد البدني', 'الإعداد الفكري', 'الإعداد الخططي', 'الراحة السلبية'], note: 'يرتبط بسرعة استعادة الشفاء في الإعداد البدني.' },
-      { id: 47, tier: 'important', q: 'تطوير القدرات الإبداعية وتحليل المواقف وتفسيرها من الإعداد:', opts: ['الفكري', 'البدني', 'المهاري', 'الصحي'], note: 'الإعداد الفكري يعنى بالإبداع والتحليل واتخاذ القرار.' },
-      { id: 48, tier: 'important', q: 'تحسين الذكاء الخططي والرياضي يندرج ضمن الإعداد:', opts: ['الفكري', 'البدني الخاص', 'النفسي', 'الصحي'], note: 'النقطة السادسة من الإعداد الفكري.' },
-      { id: 49, tier: 'important', q: 'تنفيذ خطط اللعب دون مخالفة القانون يخص الإعداد:', opts: ['الخططي', 'البدني العام', 'الصحي', 'التنظيمي'], note: 'الإعداد الخططي يلتزم بقانون اللعب ومسار المهارة.' },
-      { id: 50, tier: 'important', q: 'تطوير تحمل المسؤولية والشجاعة والثقة والتضحية من الإعداد:', opts: ['النفسي', 'الفكري', 'المهاري', 'الخططي'], note: 'قوة الإرادة والسمات الشخصية = إعداد نفسي.' },
-      { id: 51, tier: 'important', q: 'يتكون حجم التمرين الواحد من فترة دوام التمرين و:', opts: ['عدد مرات التكرار', 'شدة المثير', 'طول فترة الراحة', 'نوع الأدوات'], note: 'الحجم = دوام التمرين × عدد التكرارات.' },
-      { id: 52, tier: 'important', q: 'أي مما يلي ليس من طرق زيادة حجم الحمل؟', opts: ['زيادة طول فترة الراحة', 'إطالة زمن الوحدة', 'زيادة عدد الوحدات', 'زيادة عدد التكرارات'], note: 'فخ: طرق الزيادة 4 (زمن الوحدة، الوحدات، التكرارات، المسافة/الثقل).' },
-      { id: 53, tier: 'important', q: 'إطالة زمن الوحدة التدريبية تُعدّ طريقة لزيادة:', opts: ['حجم الحمل', 'شدة الحمل', 'الراحة السلبية', 'الذكاء الخططي'], note: 'الطريقة الأولى من طرق زيادة الحجم.' },
-      { id: 54, tier: 'important', q: 'زيادة المسافة المقطوعة أو الأثقال المرفوعة تزيد من:', opts: ['حجم الحمل', 'الراحة الإيجابية', 'كثافة الحمل فقط', 'الإعداد النفسي'], note: 'الطريقة الرابعة لزيادة حجم الحمل.' },
-      { id: 55, tier: 'important', q: 'تغيير سرعة الأداء ومقدار الثقل وتوقيته من قواعد رفع:', opts: ['شدة الحمل', 'حجم الحمل', 'فترات الراحة', 'الواجبات الصحية'], note: 'القاعدة الأولى لرفع الحمل التدريبي.' },
-      { id: 56, tier: 'important', q: 'قلة وزيادة فترة الأداء وزيادة التكرارات من قواعد رفع:', opts: ['حجم الحمل', 'شدة الحمل', 'فترات الراحة', 'الإعداد المهاري'], note: 'القاعدة الثانية لرفع الحمل التدريبي.' },
-      { id: 57, tier: 'important', q: 'تغيير طول فترة الراحة بين التمارين يُعدّ القاعدة:', opts: ['الثالثة لرفع الحمل', 'الأولى لرفع الحمل', 'الثانية لرفع الحمل', 'الرابعة لرفع الحمل'], note: 'قواعد رفع الحمل ثلاث: الشدة، الحجم، الراحة.' },
-      { id: 58, tier: 'important', q: 'الطرق المقررة لحساب الشدة في الملزمة عددها:', opts: ['3 طرق', '4 طرق', '2 طريقتان', '5 طرق'], note: 'الزمن، النبض، المقاومة (الأوزان).' },
-      { id: 59, tier: 'important', q: 'درجة الجهد العضلي العصبي في زمن محدد تعريف لـ:', opts: ['الشدة', 'الحجم', 'الراحة', 'الكثافة'], note: 'التعريف الرسمي لشدة الحمل التدريبي.' },
-      { id: 60, tier: 'important', q: 'الجانب الكمي للتمرينات (مسافات وأزمنة وأثقال) تعريف لـ:', opts: ['الحجم', 'الشدة', 'الكثافة', 'الراحة'], note: 'التعريف الرسمي لحجم الحمل التدريبي.' },
+      { id: 31, tier: 'important', q: 'إذا كانت السرعة القصوى للنبض (180 ن/د)، فإن 90% من الشدة تساوي:', opts: ['162 ن/د', '200 ن/د', '150 ن/د', '170 ن/د'], note: '(180 × 90) ÷ 100 = 162 ن/د (مثال ص10).' },
+      { id: 32, tier: 'important', q: 'أحسن إنجاز لربّاع في النتر (200 كغم). الوزن المطلوب بشدة (70%) هو:', opts: ['140 كغم', '160 كغم', '120 كغم', '150 كغم'], note: '(200 × 70) ÷ 100 = 140 كغم (مثال ص11).' },
+      { id: 33, tier: 'important', q: 'توفير المدربين وأطباء الرياضة والحكام والإداريين من الظروف:', opts: ['التنظيمية', 'المادية', 'التربوية', 'الطبيعية'], note: 'الكوادر والمستلزمات الطبية والتحكيمية = تنظيمية (ص3).' },
+      { id: 34, tier: 'important', q: 'التدريب في المرتفعات والارتفاع عن سطح البحر من الظروف:', opts: ['الطبيعية', 'التنظيمية', 'الاجتماعية', 'المادية'], note: 'الهواء الطلق والشمس والمرتفعات = طبيعية (ص3).' },
+      { id: 35, tier: 'important', q: 'ضمان الغذاء والصحة وإعداد القاعات والملاعب والتجهيزات من الظروف:', opts: ['المادية', 'التنظيمية', 'الاجتماعية', 'التربوية'], note: 'الناحية المعيشية والمنشآت والتجهيزات = مادية (ص3).' },
+      { id: 36, tier: 'important', q: 'الطاعة والاحترام المتبادل وتقدير الجهود المبذولة من الظروف:', opts: ['التربوية', 'الاجتماعية', 'المادية', 'الطبيعية'], note: 'القواعد والأسس التربوية = تربوية (ص3).' },
+      { id: 37, tier: 'important', q: 'وضع اللاعب في البيت والمدرسة والمؤسسة العلمية من الظروف:', opts: ['الاجتماعية', 'التربوية', 'التنظيمية', 'المادية'], note: 'البيئة الأسرية والدراسية والعملية = اجتماعية (ص3).' },
+      { id: 38, tier: 'important', q: 'تقويم التشوهات القوامية واكتساب المناعة من الواجبات:', opts: ['الصحية', 'التعليمية', 'التربوية', 'الخططية'], note: 'المناعة والقوام والوعي الصحي = صحية (ص4).' },
+      { id: 39, tier: 'important', q: 'تربية الإحساس الفني والذوق والقيم الجمالية من الواجبات:', opts: ['التربوية', 'التعليمية', 'الصحية', 'البدنية'], note: 'من الواجبات التربوية الثمانية (ص4).' },
+      { id: 40, tier: 'important', q: 'اكتساب التفكير المنطقي والاعتماد على النفس من الواجبات:', opts: ['التربوية', 'التعليمية', 'الصحية', 'التنظيمية'], note: 'من الواجبات التربوية الثمانية (ص4).' },
+      { id: 41, tier: 'important', q: 'تنمية الولاء للوطن والجماعة والتكيف الاجتماعي من الواجبات:', opts: ['التربوية', 'التعليمية', 'الصحية', 'البدنية'], note: 'من الواجبات التربوية (ص4).' },
+      { id: 42, tier: 'important', q: 'رفع المعرفة النظرية والخططية والتحليلية من الواجبات:', opts: ['التعليمية', 'التربوية', 'الصحية', 'الطبيعية'], note: 'النقطة الخامسة من الواجبات التعليمية (ص4).' },
+      { id: 43, tier: 'important', q: 'رفع كفاءة المهارات النفسية المميزة بالنشاط التخصصي واجب:', opts: ['تعليمي', 'تربوي', 'صحي', 'مادي'], note: 'النقطة الرابعة من الواجبات التعليمية (ص3).' },
+      { id: 44, tier: 'important', q: 'رفع القابلية الوظيفية للأجهزة الداخلية للفرد من الواجبات:', opts: ['التعليمية', 'التربوية', 'الصحية', 'الإدارية'], note: 'النقطة الثانية من الواجبات التعليمية (ص3).' },
+      { id: 45, tier: 'important', q: 'إكساب عناصر اللياقة بشكل متكامل ومتزن يُسمّى إعداداً بدنياً:', opts: ['عاماً', 'خاصاً', 'مهارياً', 'خططياً'], note: 'الإعداد البدني العام (ص6).' },
+      { id: 46, tier: 'important', q: 'تنمية اللياقة الضرورية لنوع الرياضة التخصصية إعداد بدني:', opts: ['خاص', 'عام', 'فكري', 'نفسي'], note: 'الإعداد البدني الخاص (ص6).' },
+      { id: 47, tier: 'important', q: 'إنجاز متطلبات النشاط بأقل جهد يعكس مفهوم الإعداد:', opts: ['البدني', 'الخططي', 'الفكري', 'التربوي'], note: 'التعريف الثاني للإعداد البدني (ص5).' },
+      { id: 48, tier: 'important', q: 'العودة إلى الحالة الطبيعية بسرعة بعد الجهد من خصائص:', opts: ['الإعداد البدني', 'الإعداد الفكري', 'الإعداد الخططي', 'الراحة السلبية'], note: 'ضمن مفهوم الإعداد البدني (ص5).' },
+      { id: 49, tier: 'important', q: 'تطوير القدرات الإبداعية وتحليل المواقف وتفسيرها من الإعداد:', opts: ['الفكري', 'البدني', 'المهاري', 'الصحي'], note: 'الإعداد الفكري (ص7).' },
+      { id: 50, tier: 'important', q: 'تحسين الذكاء الخططي والرياضي يندرج ضمن الإعداد:', opts: ['الفكري', 'البدني الخاص', 'النفسي', 'الصحي'], note: 'النقطة السادسة من الإعداد الفكري (ص7).' },
+      { id: 51, tier: 'important', q: 'تنفيذ خطط اللعب دون مخالفة القانون يخص الإعداد:', opts: ['الخططي', 'البدني العام', 'الصحي', 'التنظيمي'], note: 'الإعداد الخططي (ص6–7).' },
+      { id: 52, tier: 'important', q: 'تطوير تحمل المسؤولية والشجاعة والثقة والتضحية من الإعداد:', opts: ['النفسي', 'الفكري', 'المهاري', 'الخططي'], note: 'الإعداد النفسي (ص7).' },
+      { id: 53, tier: 'important', q: 'يتكون حجم التمرين الواحد من فترة دوام التمرين و:', opts: ['عدد مرات التكرار', 'شدة المثير', 'طول فترة الراحة', 'نوع الأدوات'], note: 'مكونات حجم التمرين الواحد (ص11).' },
+      { id: 54, tier: 'important', q: 'أي مما يلي ليس من طرق زيادة حجم الحمل؟', opts: ['زيادة طول فترة الراحة', 'إطالة زمن الوحدة', 'زيادة عدد الوحدات', 'زيادة عدد التكرارات'], note: 'طرق زيادة الحجم 4 نقاط (ص11).' },
+      { id: 55, tier: 'important', q: 'إطالة زمن الوحدة التدريبية تُعدّ طريقة لزيادة:', opts: ['حجم الحمل', 'شدة الحمل', 'الراحة السلبية', 'الذكاء الخططي'], note: 'الطريقة الأولى لزيادة الحجم (ص11).' },
+      { id: 56, tier: 'important', q: 'زيادة المسافة المقطوعة أو الأثقال المرفوعة تزيد من:', opts: ['حجم الحمل', 'الراحة الإيجابية', 'كثافة الحمل فقط', 'الإعداد النفسي'], note: 'الطريقة الرابعة لزيادة الحجم (ص11).' },
+      { id: 57, tier: 'important', q: 'تغيير سرعة الأداء ومقدار الثقل وتوقيته من قواعد رفع:', opts: ['شدة الحمل', 'حجم الحمل', 'فترات الراحة', 'الواجبات الصحية'], note: 'القاعدة الأولى لرفع الحمل (ص13).' },
+      { id: 58, tier: 'important', q: 'قلة وزيادة فترة الأداء وزيادة التكرارات من قواعد رفع:', opts: ['حجم الحمل', 'شدة الحمل', 'فترات الراحة', 'الإعداد المهاري'], note: 'القاعدة الثانية لرفع الحمل (ص13).' },
+      { id: 59, tier: 'important', q: 'درجة الجهد العضلي العصبي في زمن محدد تعريف لـ:', opts: ['الشدة', 'الحجم', 'الراحة', 'الكثافة'], note: 'تعريف الشدة (ص9).' },
+      { id: 60, tier: 'important', q: 'الجانب الكمي للتمرينات (مسافات وأزمنة وأثقال) تعريف لـ:', opts: ['الحجم', 'الشدة', 'الكثافة', 'الراحة'], note: 'تعريف الحجم (ص11).' },
 
       // =================== TIER 3: مامناوەند (24 Qs: Q61–Q84) ===================
-      { id: 61, tier: 'medium', q: 'وصف التدريب بأنه (مبني على تنبؤات) ورد ضمن:', opts: ['مفهوم التدريب الرياضي', 'أهداف التدريب', 'الواجبات الصحية', 'مكونات الحمل'], note: 'التعريف الرابع للتدريب الرياضي ص2.' },
-      { id: 62, tier: 'medium', q: 'التمرينات التي تحدث تغيرات فسيولوجية وتطور القدرات وردت في:', opts: ['مفهوم التدريب الرياضي', 'الظروف الطبيعية', 'الإعداد الفكري', 'الراحة السلبية'], note: 'التعريف الثاني للتدريب الرياضي ص2.' },
-      { id: 63, tier: 'medium', q: 'تخطيط وإعداد منظم ولمدة زمنية لرفع الإنجاز ينطبق على:', opts: ['التدريب الرياضي', 'الراحة الإيجابية', 'الحمل الداخلي', 'كثافة الحمل'], note: 'يلخص مفهوم التدريب طويل المدى.' },
-      { id: 64, tier: 'medium', q: 'عملية تربوية تعليمية تنفّذ وفقاً لقابليات الفرد المتدرب هي:', opts: ['التدريب الرياضي', 'الظروف المادية', 'الإعداد الخططي فقط', 'تقسيم ماتفيف'], note: 'التعريف الثالث للتدريب الرياضي ص2.' },
-      { id: 65, tier: 'medium', q: 'إعداد الفرد للوصول للمستويات العليا أو الأرقام القياسية يتبع:', opts: ['مفهوم التدريب الرياضي', 'الراحة السلبية', 'الواجبات الصحية', 'الإعداد البدني العام'], note: 'التعريف الأول للتدريب الرياضي ص2.' },
-      { id: 66, tier: 'medium', q: 'تأثير التدريب في المرتفعات يكون مباشرةً على:', opts: ['القدرات الوظيفية الداخلية', 'الظروف التربوية', 'الواجبات الأخلاقية', 'قواعد اللعبة'], note: 'مذكور ضمن الظروف الطبيعية ص3.' },
-      { id: 67, tier: 'medium', q: 'إعداد قدرات الفرد بدنياً ومهارياً وخططياً وفكرياً هو الهدف:', opts: ['الأول', 'الثاني', 'الثالث', 'الرابع'], note: 'فخ: الفكري مذكور في الهدف الأول.' },
-      { id: 68, tier: 'medium', q: 'رفع مستوى الإعداد النفسي والسمات الشخصية هو الهدف:', opts: ['الثاني', 'الأول', 'الثالث', 'الرابع'], note: 'أهداف التدريب ثلاثة فقط.' },
-      { id: 69, tier: 'medium', q: 'رفع استعدادات الفرد لتحقيق الفوز في المنافسة هو الهدف:', opts: ['الثالث', 'الأول', 'الثاني', 'الخامس'], note: 'الهدف الثالث والختامي للتدريب.' },
-      { id: 70, tier: 'medium', q: 'الجانب غير المذكور ضمن الهدف الأول للتدريب هو:', opts: ['الاجتماعي', 'البدني', 'المهاري', 'الفكري'], note: 'الهدف الأول يضم: بدنياً، مهارياً، خططياً، فكرياً.' },
-      { id: 71, tier: 'medium', q: 'التخصص في نوع الفعالية يُعدّ من:', opts: ['مميزات التدريب الرياضي', 'الظروف المادية', 'أهداف التدريب', 'الواجبات الصحية'], note: 'الميزة الأولى من مميزات التدريب الـ8.' },
-      { id: 72, tier: 'medium', q: 'التقويم المستمر في التدريب يتحقق من خلال:', opts: ['الاختبار والقياس', 'الراحة السلبية', 'الإعداد النفسي فقط', 'زيادة الأوزان'], note: 'الميزة السادسة ص5.' },
-      { id: 73, tier: 'medium', q: 'تميز المدرب الفني بصفة (الأب الروحي والقيادي) من:', opts: ['مميزات التدريب الرياضي', 'الظروف التنظيمية', 'الواجبات التعليمية', 'مكونات الحمل'], note: 'الميزة الثامنة ص5.' },
-      { id: 74, tier: 'medium', q: 'التخطيط بعيد المدى والقيادة المنظمة يُعدّان من:', opts: ['مميزات التدريب الرياضي', 'الواجبات الصحية', 'أنواع الراحة', 'وحدات الشدة'], note: 'الميزة الثالثة ص4.' },
-      { id: 75, tier: 'medium', q: 'تنظيم حياة اللاعب من كل الجوانب والاعتماد على العلوم الأخرى من:', opts: ['مميزات التدريب الرياضي', 'الظروف الطبيعية', 'الإعداد المهاري', 'قواعد رفع الحمل'], note: 'الميزتان الخامسة والسابعة ص4–5.' },
-      { id: 76, tier: 'medium', q: 'يُعرّف نظام التدريب بأنه منظومة متكاملة ومترابطة من:', opts: ['مكونات ومتغيرات علمية', 'ألعاب فردية فقط', 'تمارين راحة سلبية', 'مسابقات موسمية'], note: 'تعريف نظام التدريب ص2.' },
-      { id: 77, tier: 'medium', q: 'يستند نظام التدريب إلى المعارف والخبرات و:', opts: ['النتائج العلمية وظروف خاصة', 'الحظ والتخمين', 'الراحة السلبية فقط', 'الأوزان القصوى دائماً'], note: 'أسس نظام التدريب ص2.' },
-      { id: 78, tier: 'medium', q: 'الظرف الذي يشمل إعداد القاعات والملاعب والتجهيزات هو:', opts: ['المادي', 'التنظيمي', 'الاجتماعي', 'الطبيعي'], note: 'ضمن الظروف المادية ص3.' },
-      { id: 79, tier: 'medium', q: 'الاستفادة من الشمس والهواء الطلق تندرج ضمن الظروف:', opts: ['الطبيعية', 'التربوية', 'الاجتماعية', 'التنظيمية'], note: 'الظروف الطبيعية ص3.' },
-      { id: 80, tier: 'medium', q: 'إكساب الفرد القوام الجيد والمحافظة على سلامة الأعضاء من أهمية:', opts: ['الإعداد البدني', 'الإعداد الخططي', 'الراحة السلبية', 'كثافة الحمل'], note: 'أهمية الإعداد البدني (5 نقاط) ص5.' },
-      { id: 81, tier: 'medium', q: 'عدم الخروج عن المسار الصحيح للأداء المهاري شرط في الإعداد:', opts: ['الخططي', 'البدني العام', 'الصحي', 'التنظيمي'], note: 'شرط الإعداد الخططي ص6–7.' },
-      { id: 82, tier: 'medium', q: 'المعلومات النظرية فيما يخص الأداء المهاري تُطوّر بالإعداد:', opts: ['الفكري', 'البدني الخاص', 'الصحي', 'الراحة'], note: 'ضمن النقاط الست للإعداد الفكري ص7.' },
-      { id: 83, tier: 'medium', q: 'الانتباه والتركيز والتعاون مع الجماعة من صفات الإعداد:', opts: ['النفسي', 'البدني', 'الخططي', 'المهاري'], note: 'الإعداد النفسي ص7.' },
-      { id: 84, tier: 'medium', q: 'أداء المهارات بتوافق ودقة وآلية عالية يخص الإعداد:', opts: ['المهاري', 'البدني العام', 'الخططي', 'الفكري'], note: 'تعريف الإعداد المهاري ص6.' },
+      { id: 61, tier: 'medium', q: 'وصف التدريب بأنه (مبني على تنبؤات) ورد ضمن:', opts: ['مفهوم التدريب الرياضي', 'أهداف التدريب', 'الواجبات الصحية', 'مكونات الحمل'], note: 'التعريف الرابع للتدريب الرياضي (ص2).' },
+      { id: 62, tier: 'medium', q: 'التمرينات التي تحدث تغيرات فسيولوجية وتطور القدرات وردت في:', opts: ['مفهوم التدريب الرياضي', 'الظروف الطبيعية', 'الإعداد الفكري', 'الراحة السلبية'], note: 'التعريف الثاني للتدريب الرياضي (ص2).' },
+      { id: 63, tier: 'medium', q: 'تخطيط وإعداد منظم ولمدة زمنية لرفع الإنجاز ينطبق على:', opts: ['التدريب الرياضي', 'الراحة الإيجابية', 'الحمل الداخلي', 'كثافة الحمل'], note: 'مفهوم التدريب الرياضي (ص2).' },
+      { id: 64, tier: 'medium', q: 'عملية تربوية تعليمية تنفّذ وفقاً لقابليات الفرد المتدرب هي:', opts: ['التدريب الرياضي', 'الظروف المادية', 'الإعداد الخططي فقط', 'الراحة السلبية'], note: 'التعريف الثالث للتدريب الرياضي (ص2).' },
+      { id: 65, tier: 'medium', q: 'إعداد الفرد للوصول للمستويات العليا أو الأرقام القياسية يتبع:', opts: ['مفهوم التدريب الرياضي', 'الراحة السلبية', 'الواجبات الصحية', 'الإعداد البدني العام'], note: 'التعريف الأول للتدريب الرياضي (ص2).' },
+      { id: 66, tier: 'medium', q: 'تأثير التدريب في المرتفعات يكون مباشرةً على:', opts: ['القدرات الوظيفية الداخلية', 'الظروف التربوية', 'الواجبات الأخلاقية', 'قواعد اللعبة'], note: 'ضمن الظروف الطبيعية (ص3).' },
+      { id: 67, tier: 'medium', q: 'إعداد قدرات الفرد بدنياً ومهارياً وخططياً وفكرياً هو الهدف:', opts: ['الأول', 'الثاني', 'الثالث', 'الرابع'], note: 'الهدف الأول للتدريب (ص3).' },
+      { id: 68, tier: 'medium', q: 'رفع مستوى الإعداد النفسي والسمات الشخصية هو الهدف:', opts: ['الثاني', 'الأول', 'الثالث', 'الرابع'], note: 'الهدف الثاني للتدريب (ص3).' },
+      { id: 69, tier: 'medium', q: 'رفع استعدادات الفرد لتحقيق الفوز في المنافسة هو الهدف:', opts: ['الثالث', 'الأول', 'الثاني', 'الخامس'], note: 'الهدف الثالث للتدريب (ص3).' },
+      { id: 70, tier: 'medium', q: 'الجانب غير المذكور ضمن الهدف الأول للتدريب هو:', opts: ['الاجتماعي', 'البدني', 'المهاري', 'الفكري'], note: 'الهدف الأول يضم: بدنياً، مهارياً، خططياً، فكرياً (ص3).' },
+      { id: 71, tier: 'medium', q: 'التخصص في نوع الفعالية يُعدّ من:', opts: ['مميزات التدريب الرياضي', 'الظروف المادية', 'أهداف التدريب', 'الواجبات الصحية'], note: 'الميزة الأولى (ص4).' },
+      { id: 72, tier: 'medium', q: 'التقويم المستمر في التدريب يتحقق من خلال:', opts: ['الاختبار والقياس', 'الراحة السلبية', 'الإعداد النفسي فقط', 'زيادة الأوزان'], note: 'الميزة السادسة (ص5).' },
+      { id: 73, tier: 'medium', q: 'تميز المدرب الفني بصفة (الأب الروحي والقيادي) من:', opts: ['مميزات التدريب الرياضي', 'الظروف التنظيمية', 'الواجبات التعليمية', 'مكونات الحمل'], note: 'الميزة الثامنة (ص5).' },
+      { id: 74, tier: 'medium', q: 'التخطيط بعيد المدى والقيادة المنظمة يُعدّان من:', opts: ['مميزات التدريب الرياضي', 'الواجبات الصحية', 'أنواع الراحة', 'وحدات الشدة'], note: 'الميزة الثالثة (ص4).' },
+      { id: 75, tier: 'medium', q: 'تنظيم حياة اللاعب من كل الجوانب والاعتماد على العلوم الأخرى من:', opts: ['مميزات التدريب الرياضي', 'الظروف الطبيعية', 'الإعداد المهاري', 'قواعد رفع الحمل'], note: 'الميزتان الخامسة والسابعة (ص4–5).' },
+      { id: 76, tier: 'medium', q: 'يُعرّف نظام التدريب بأنه منظومة متكاملة ومترابطة من:', opts: ['مكونات ومتغيرات علمية', 'ألعاب فردية فقط', 'تمارين راحة سلبية', 'مسابقات موسمية'], note: 'تعريف نظام التدريب (ص2).' },
+      { id: 77, tier: 'medium', q: 'يستند نظام التدريب إلى المعارف والخبرات و:', opts: ['النتائج العلمية وظروف خاصة', 'الحظ والتخمين', 'الراحة السلبية فقط', 'الأوزان القصوى دائماً'], note: 'نظام التدريب (ص2).' },
+      { id: 78, tier: 'medium', q: 'الظرف الذي يشمل إعداد القاعات والملاعب والتجهيزات هو:', opts: ['المادي', 'التنظيمي', 'الاجتماعي', 'الطبيعي'], note: 'الظروف المادية (ص3).' },
+      { id: 79, tier: 'medium', q: 'الاستفادة من الشمس والهواء الطلق تندرج ضمن الظروف:', opts: ['الطبيعية', 'التربوية', 'الاجتماعية', 'التنظيمية'], note: 'الظروف الطبيعية (ص3).' },
+      { id: 80, tier: 'medium', q: 'إكساب الفرد القوام الجيد والمحافظة على سلامة الأعضاء من أهمية:', opts: ['الإعداد البدني', 'الإعداد الخططي', 'الراحة السلبية', 'كثافة الحمل'], note: 'أهمية الإعداد البدني (ص5).' },
+      { id: 81, tier: 'medium', q: 'عدم الخروج عن المسار الصحيح للأداء المهاري شرط في الإعداد:', opts: ['الخططي', 'البدني العام', 'الصحي', 'التنظيمي'], note: 'الإعداد الخططي (ص6–7).' },
+      { id: 82, tier: 'medium', q: 'المعلومات النظرية فيما يخص الأداء المهاري تُطوّر بالإعداد:', opts: ['الفكري', 'البدني الخاص', 'الصحي', 'الراحة'], note: 'الإعداد الفكري (ص7).' },
+      { id: 83, tier: 'medium', q: 'الانتباه والتركيز والتعاون مع الجماعة من صفات الإعداد:', opts: ['النفسي', 'البدني', 'الخططي', 'المهاري'], note: 'الإعداد النفسي (ص7).' },
+      { id: 84, tier: 'medium', q: 'أداء المهارات بتوافق ودقة وآلية عالية يخص الإعداد:', opts: ['المهاري', 'البدني العام', 'الخططي', 'الفكري'], note: 'تعريف الإعداد المهاري (ص6).' },
 
       // =================== TIER 4: ئاسایی (16 Qs: Q85–Q100) ===================
-      { id: 85, tier: 'normal', q: 'عدد المستويات في تقسيم هارة للشدة هو:', opts: ['5 مستويات', '3 مستويات', '4 مستويات', '6 مستويات'], note: 'خفيفة، تحت المتوسط، متوسطة، تحت القصوى، قصوى (ص10).' },
-      { id: 86, tier: 'normal', q: 'تُقاس شدة التمرين في رمي الثقل ورمي القرص بوحدة:', opts: ['الكيلوغرام', 'الثانية', 'الدقيقة', 'السنتمتر'], note: 'فعاليات الأوزان تُقاس بالكيلوغرام (ص9).' },
-      { id: 87, tier: 'normal', q: 'عدد الظروف الخاصة لنظام التدريب الرياضي هو:', opts: ['5 ظروف', '3 ظروف', '4 ظروف', '6 ظروف'], note: 'اجتماعية، تربوية، مادية، تنظيمية، طبيعية.' },
-      { id: 88, tier: 'normal', q: 'عدد أهداف التدريب الرياضي الرئيسية هو:', opts: ['3 أهداف', '5 أهداف', '4 أهداف', '8 أهداف'], note: 'أهداف التدريب ص3.' },
-      { id: 89, tier: 'normal', q: 'عدد أقسام واجبات التدريب الرياضي هو:', opts: ['3 أقسام', '2 قسمان', '4 أقسام', '5 أقسام'], note: 'تعليمية، تربوية، صحية.' },
-      { id: 90, tier: 'normal', q: 'عدد الواجبات التعليمية للتدريب الرياضي هو:', opts: ['5 واجبات', '8 واجبات', '3 واجبات', '4 واجبات'], note: 'الواجبات التعليمية ص3–4.' },
-      { id: 91, tier: 'normal', q: 'عدد الواجبات التربوية للتدريب الرياضي هو:', opts: ['8 واجبات', '5 واجبات', '6 واجبات', '4 واجبات'], note: 'الواجبات التربوية ص4.' },
-      { id: 92, tier: 'normal', q: 'عدد مميزات التدريب الرياضي المذكورة بالملزمة هو:', opts: ['8 مميزات', '5 مميزات', '6 مميزات', '4 مميزات'], note: 'مميزات التدريب ص4–5.' },
-      { id: 93, tier: 'normal', q: 'عدد عناصر الإعداد الرياضي الشامل هو:', opts: ['5 عناصر', '3 عناصر', '4 عناصر', '6 عناصر'], note: 'بدني، مهاري، خططي، فكري، نفسي.' },
-      { id: 94, tier: 'normal', q: 'عدد مراحل الإعداد المهاري هو:', opts: ['3 مراحل', '2 مرحلتان', '4 مراحل', '5 مراحل'], note: 'توافق أولي، توافق جيد، تثبيت وإتقان.' },
-      { id: 95, tier: 'normal', q: 'عدد أنواع الإعداد البدني هو:', opts: ['2 نوعان', '3 أنواع', '4 أنواع', '5 أنواع'], note: 'عام وخاص.' },
-      { id: 96, tier: 'normal', q: 'عدد مكونات حمل التدريب الأساسية هو:', opts: ['3 مكونات', '2 مكونان', '4 مكونات', '5 مكونات'], note: 'الشدة، الحجم، الكثافة (الراحة).' },
+      { id: 85, tier: 'normal', q: 'عدد المستويات في تقسيم هارة للشدة هو:', opts: ['5 مستويات', '3 مستويات', '4 مستويات', '6 مستويات'], note: 'تقسيم هارة يضم 5 مستويات (ص10).' },
+      { id: 86, tier: 'normal', q: 'تُقاس شدة التمرين في رمي الثقل ورمي القرص بوحدة:', opts: ['الكيلوغرام', 'الثانية', 'الدقيقة', 'السنتمتر'], note: 'فعاليات الأوزان بالكيلوغرام (ص9).' },
+      { id: 87, tier: 'normal', q: 'عدد الظروف الخاصة لنظام التدريب الرياضي هو:', opts: ['5 ظروف', '3 ظروف', '4 ظروف', '6 ظروف'], note: 'الظروف الخمسة (ص3).' },
+      { id: 88, tier: 'normal', q: 'عدد أهداف التدريب الرياضي الرئيسية هو:', opts: ['3 أهداف', '5 أهداف', '4 أهداف', '8 أهداف'], note: 'أهداف التدريب الثلاثة (ص3).' },
+      { id: 89, tier: 'normal', q: 'عدد أقسام واجبات التدريب الرياضي هو:', opts: ['3 أقسام', '2 قسمان', '4 أقسام', '5 أقسام'], note: 'تعليمية، تربوية، صحية (ص3–4).' },
+      { id: 90, tier: 'normal', q: 'عدد الواجبات التعليمية للتدريب الرياضي هو:', opts: ['5 واجبات', '8 واجبات', '3 واجبات', '4 واجبات'], note: 'الواجبات التعليمية (ص3–4).' },
+      { id: 91, tier: 'normal', q: 'عدد الواجبات التربوية للتدريب الرياضي هو:', opts: ['8 واجبات', '5 واجبات', '6 واجبات', '4 واجبات'], note: 'الواجبات التربوية (ص4).' },
+      { id: 92, tier: 'normal', q: 'عدد مميزات التدريب الرياضي المذكورة بالملزمة هو:', opts: ['8 مميزات', '5 مميزات', '6 مميزات', '4 مميزات'], note: 'مميزات التدريب (ص4–5).' },
+      { id: 93, tier: 'normal', q: 'عدد عناصر الإعداد الرياضي الشامل هو:', opts: ['5 عناصر', '3 عناصر', '4 عناصر', '6 عناصر'], note: 'بدني، مهاري، خططي، فكري، نفسي (ص5–7).' },
+      { id: 94, tier: 'normal', q: 'عدد مراحل الإعداد المهاري هو:', opts: ['3 مراحل', '2 مرحلتان', '4 مراحل', '5 مراحل'], note: 'توافق أولي، جيد، تثبيت وإتقان (ص6).' },
+      { id: 95, tier: 'normal', q: 'عدد أنواع الإعداد البدني هو:', opts: ['2 نوعان', '3 أنواع', '4 أنواع', '5 أنواع'], note: 'عام وخاص (ص6).' },
+      { id: 96, tier: 'normal', q: 'عدد مكونات حمل التدريب الأساسية هو:', opts: ['3 مكونات', '2 مكونان', '4 مكونات', '5 مكونات'], note: 'الشدة، الحجم، الكثافة (الراحة) (ص9).' },
       { id: 97, tier: 'normal', q: 'احمد فەرمان قوتابیەکی زیرەکە ؟', opts: ['بەڵێ', 'نەخێر', 'بەڵێ زۆر', 'پڕۆفیسۆرە'], correctIdx: 3, fixedOrder: true, note: 'پرسیاری تایبەت' },
-      { id: 98, tier: 'normal', q: 'عدد أنواع الراحة في التدريب الرياضي هو:', opts: ['2 نوعان', '3 أنواع', '4 أنواع', '5 أنواع'], note: 'إيجابية وسلبية.' },
-      { id: 99, tier: 'normal', q: 'عدم قيام اللاعب بأي نشاط عند مغادرة التمرين يُسمّى راحة:', opts: ['سلبية', 'إيجابية', 'نشطة', 'فسيولوجية'], note: 'تعريف الراحة السلبية ص13.' },
+      { id: 98, tier: 'normal', q: 'عدد أنواع الراحة في التدريب الرياضي هو:', opts: ['2 نوعان', '3 أنواع', '4 أنواع', '5 أنواع'], note: 'إيجابية وسلبية (ص12).' },
+      { id: 99, tier: 'normal', q: 'عدم قيام اللاعب بأي نشاط عند مغادرة التمرين يُسمّى راحة:', opts: ['سلبية', 'إيجابية', 'نشطة', 'فسيولوجية'], note: 'تعريف الراحة السلبية (ص13).' },
       { id: 100, tier: 'normal', q: 'عبدالرحمن قوتابیەکی زیرەکە ؟', opts: ['بەڵێ', 'نەخێر', 'بەڵێ زۆر', 'پڕۆفیسۆرە'], correctIdx: 3, fixedOrder: true, note: 'پرسیاری تایبەت' },
     ];
 
-    // 5 COLORFUL FORMULA GROUPS × 4 WORKED EXAMPLES (20 TOTAL NON-MCQ)
+    // 5 COLORFUL FORMULA GROUPS × 4 WORKED EXAMPLES = 20 TOTAL NON-MCQ
     const MATH_GROUPS = [
       {
         id: 'time',
-        title: 'أولاً: حساب الشدة عن طريق الزمن (Running / Time)',
-        subtitle: 'في الزمن يكون (×100) في البسط والشدة المطلوبة في المقام لأن انخفاض الشدة يعني زيادة الزمن.',
+        title: 'أولاً: حساب الشدة عن طريق الزمن (الجري)',
+        subtitle: 'الزمن المطلوب = (أحسن إنجاز × 100) ÷ الشدة المطلوبة — في الزمن يكون (×100) في البسط.',
         theme: { border: 'border-emerald-300', headerBg: 'linear-gradient(135deg, #047857 0%, #10b981 100%)', badge: 'bg-emerald-100 text-emerald-800', soft: 'bg-emerald-50 border-emerald-200', final: 'bg-emerald-600 text-white' },
         examples: [
-          {
-            badge: 'نموونەی مەلزەمە • مثال الملزمة ص10',
-            problem: 'قطع عداء مسافة (100م) بـ (12 ثانية) كأحسن إنجاز له (100%). إذا طلب المدرب تكرار المسافة بشدة (80%)، ما الزمن المطلوب لقطع المسافة؟',
-            givens: 'أحسن إنجاز = 12 ثانية (100%) | الشدة المطلوبة = 80%',
-            required: 'الزمن المطلوب عند شدة 80%',
-            formula: 'الزمن المطلوب = (أحسن إنجاز × 100) ÷ الشدة المطلوبة',
-            steps: '(12 × 100) ÷ 80 = 1200 ÷ 80 = 15',
-            result: '15 ثانية',
-            tip: 'تێبینی گرنگ: لە کاتدا (زەمەن) هەمیشە ژمارە 100 لە سەرەوەیە (البسط)، چونکە توندی کەم ببێتەوە کات زیاد دەکات!'
-          },
-          {
-            badge: 'نموونەی ڕاهێنان • مسافة أطول',
-            problem: 'عداء أحسن إنجازه في مسافة (200م) هو (24 ثانية) تمثل (100%). المطلوب الجري بشدة (75%). احسب الزمن المطلوب؟',
-            givens: 'أحسن إنجاز = 24 ثانية | الشدة المطلوبة = 75%',
-            required: 'الزمن المطلوب عند شدة 75%',
-            formula: 'الزمن المطلوب = (أحسن إنجاز × 100) ÷ الشدة المطلوبة',
-            steps: '(24 × 100) ÷ 75 = 2400 ÷ 75 = 32',
-            result: '32 ثانية',
-            tip: 'التحقق السريع: بما أن 75% أقل من 100%، يجب أن يكون الناتج (32 ث) أكبر من أحسن إنجاز (24 ث).'
-          },
-          {
-            badge: 'فخ دكتور • تحويل الدقائق لثوانٍ',
-            problem: 'عداء أحسن إنجازه في (400م) هو (دقيقة واحدة = 100%). المطلوب الجري بشدة (80%). ما الزمن المطلوب؟',
-            givens: 'أحسن إنجاز = 1 دقيقة = 60 ثانية | الشدة المطلوبة = 80%',
-            required: 'الزمن المطلوب بالثواني والدقائق',
-            formula: 'الزمن المطلوب = (أحسن إنجاز بالثواني × 100) ÷ الشدة المطلوبة',
-            steps: '(60 × 100) ÷ 80 = 6000 ÷ 80 = 75 ثانية',
-            result: '75 ثانية (1 دقيقة و15 ثانية)',
-            tip: 'فخ امتحاني: حوّل الدقيقة دائماً إلى 60 ثانية قبل التعويض في القانون.'
-          },
-          {
-            badge: 'فکری عەکسی / دکتۆر • إيجاد نسبة الشدة من الزمن',
-            problem: 'عداء أحسن إنجازه في (100م) هو (10 ثوانٍ)، وقطعها في التمرين بـ (12.5 ثانية). ما نسبة الشدة المستخدمة؟',
-            givens: 'أحسن إنجاز = 10 ثوانٍ | زمن التمرين = 12.5 ثانية',
-            required: 'نسبة الشدة المئوية (%)',
-            formula: 'الشدة (%) = (أحسن إنجاز × 100) ÷ زمن التمرين',
-            steps: '(10 × 100) ÷ 12.5 = 1000 ÷ 12.5 = 80%',
-            result: '80% (شدة متوسطة عند هارة)',
-            tip: 'قاعدة عكسية ذهبية: الزمن الفعلي يأخذ مكان الشدة في المقام.'
-          }
+          { badge: 'مثال الملزمة ص10', problem: 'قطع عداء مسافة (100م) بـ (12 ثانية) كأحسن إنجاز له (100%). إذا طلب المدرب تكرارها بشدة (80%)، ما الزمن المطلوب؟', givens: 'أحسن إنجاز = 12 ثا | الشدة = 80%', required: 'الزمن المطلوب', formula: 'الزمن = (أحسن إنجاز × 100) ÷ الشدة المطلوبة', steps: '(12 × 100) ÷ 80 = 1200 ÷ 80 = 15', result: '15 ثانية', tip: 'لە کاتدا (زەمەن) هەمیشە 100 لە سەرەوەیە، چونکە توندی کەم ببێتەوە کات زیاد دەکات!' },
+          { badge: 'مثال تدريبي 2', problem: 'عداء أحسن إنجازه في (200م) هو (24 ثا). احسب الزمن المطلوب بشدة (80%).', givens: 'أحسن إنجاز = 24 ثا | الشدة = 80%', required: 'الزمن المطلوب', formula: 'الزمن = (أحسن إنجاز × 100) ÷ الشدة المطلوبة', steps: '(24 × 100) ÷ 80 = 2400 ÷ 80 = 30', result: '30 ثانية', tip: 'دلنیابە: ئەنجامەکە (30 ثا) گەورەترە لە باشترین ئەنجام (24 ثا).' },
+          { badge: 'مثال تدريبي 3', problem: 'عداء أحسن إنجازه في (400م) هو (50 ثا). احسب الزمن المطلوب بشدة (80%).', givens: 'أحسن إنجاز = 50 ثا | الشدة = 80%', required: 'الزمن المطلوب', formula: 'الزمن = (أحسن إنجاز × 100) ÷ الشدة المطلوبة', steps: '(50 × 100) ÷ 80 = 5000 ÷ 80 = 62.5', result: '62.5 ثانية', tip: 'دەکاتە (1 خولەک و 2.5 چرکە).' },
+          { badge: 'مثال تدريبي 4', problem: 'عداء أحسن إنجازه في (100م) هو (10.8 ثا). احسب الزمن المطلوب بشدة (90%).', givens: 'أحسن إنجاز = 10.8 ثا | الشدة = 90%', required: 'الزمن المطلوب', formula: 'الزمن = (أحسن إنجاز × 100) ÷ الشدة المطلوبة', steps: '(10.8 × 100) ÷ 90 = 1080 ÷ 90 = 12', result: '12 ثانية', tip: 'لێرەدا لێکدانی 10.8 × 100 فاریزەکە لادەبات و دەبێتە 1080.' }
         ]
       },
       {
         id: 'hr',
-        title: 'ثانياً: حساب الشدة عن طريق النبض (Heart Rate / Pulse)',
-        subtitle: 'تناسب طردي: النبض المطلوب = (الحد القصوي × الشدة المطلوبة) ÷ 100.',
+        title: 'ثانياً: حساب الشدة عن طريق النبض',
+        subtitle: 'عدد ضربات القلب = (الحد القصوي للنبض × الشدة المطلوبة) ÷ 100 — تناسب طردي.',
         theme: { border: 'border-rose-300', headerBg: 'linear-gradient(135deg, #be123c 0%, #f43f5e 100%)', badge: 'bg-rose-100 text-rose-800', soft: 'bg-rose-50 border-rose-200', final: 'bg-rose-600 text-white' },
         examples: [
-          {
-            badge: 'نموونەی مەلزەمە • مثال الملزمة ص10',
-            problem: 'إذا كانت السرعة القصوى لنبضات القلب هي (180 نبضة/دقيقة)، فإن 90% من الشدة تساوي كم نبضة في الدقيقة؟',
-            givens: 'الحد القصوي للنبض = 180 ن/د | الشدة المطلوبة = 90%',
-            required: 'عدد ضربات القلب المطلوب',
-            formula: 'عدد ضربات القلب = (الحد القصوي × الشدة المطلوبة) ÷ 100',
-            steps: '(180 × 90) ÷ 100 = 16200 ÷ 100 = 162',
-            result: '162 نبضة/دقيقة',
-            tip: 'في النبض (طردي) تكون القسمة على 100 في المقام دائماً.'
-          },
-          {
-            badge: 'نموونەی ڕاهێنان • شدة متوسطة',
-            problem: 'لاعب أقصى نبض لقلبه (200 نبضة/دقيقة)، المطلوب العمل بشدة (75%). كم عدد ضربات القلب؟',
-            givens: 'الحد القصوي = 200 ن/د | الشدة المطلوبة = 75%',
-            required: 'النبض عند شدة 75%',
-            formula: 'النبض المطلوب = (الحد القصوي × الشدة المطلوبة) ÷ 100',
-            steps: '(200 × 75) ÷ 100 = 15000 ÷ 100 = 150',
-            result: '150 نبضة/دقيقة',
-            tip: 'شدة 75% تقع ضمن النطاق المتوسط (70–80%) عند هارة.'
-          },
-          {
-            badge: 'ربط بالجدول • نطاق الشدة المتوسطة',
-            problem: 'لاعب أقصى نبضه (190 نبضة/دقيقة)، ما مدى النبض للشدة المتوسطة (70%–80%)؟',
-            givens: 'الحد القصوي = 190 ن/د | النطاق = 70% إلى 80%',
-            required: 'الحد الأدنى والحد الأعلى للنبض',
-            formula: 'النبض = (190 × الشدة) ÷ 100 (مرتين)',
-            steps: 'عند 70%: (190 × 70) ÷ 100 = 133 ن/د<br>عند 80%: (190 × 80) ÷ 100 = 152 ن/د',
-            result: 'من 133 إلى 152 نبضة/دقيقة',
-            tip: 'الشدة المتوسطة (70–80%) حسب تقسيم هارة المعتمد.'
-          },
-          {
-            badge: 'فکری عەکسی / دکتۆر • إيجاد الشدة من النبض',
-            problem: 'لاعب أقصى نبضه (200 نبضة/دقيقة)، قيس نبضه بعد التمرين فكان (140 نبضة/دقيقة). ما نسبة الشدة؟',
-            givens: 'الحد القصوي = 200 ن/د | النبض المقاس = 140 ن/د',
-            required: 'نسبة الشدة المئوية (%)',
-            formula: 'الشدة (%) = (النبض المقاس × 100) ÷ الحد القصوي',
-            steps: '(140 × 100) ÷ 200 = 14000 ÷ 200 = 70%',
-            result: '70%',
-            tip: 'في القانون العكسي للنبض نضرب النبض المقاس في 100 ونقسم على الحد القصوي.'
-          }
+          { badge: 'مثال الملزمة ص10', problem: 'إذا كانت السرعة القصوى لنبضات القلب (180 ن/د)، فإن 90% من الشدة تساوي كم نبضة في الدقيقة؟', givens: 'الحد القصوي = 180 ن/د | الشدة = 90%', required: 'عدد ضربات القلب', formula: 'النبض = (الحد القصوي × الشدة) ÷ 100', steps: '(180 × 90) ÷ 100 = 16200 ÷ 100 = 162', result: '162 نبضة/دقيقة', tip: 'لە لێدانی دڵدا دابەشکردن بەسەر 100 لە خوارەوەیە.' },
+          { badge: 'مثال تدريبي 2', problem: 'لاعب أقصى نبضه (200 ن/د)، المطلوب العمل بشدة (85%). احسب النبض.', givens: 'الحد القصوي = 200 ن/د | الشدة = 85%', required: 'النبض المطلوب', formula: 'النبض = (الحد القصوي × الشدة) ÷ 100', steps: '(200 × 85) ÷ 100 = 17000 ÷ 100 = 170', result: '170 نبضة/دقيقة', tip: '85% بەپێی دابەشکردنی هارا شدە تحت القصوى (80–90%)ـیە.' },
+          { badge: 'مثال تدريبي 3', problem: 'لاعب أقصى نبضه (190 ن/د)، المطلوب العمل بشدة (70%). احسب النبض.', givens: 'الحد القصوي = 190 ن/د | الشدة = 70%', required: 'النبض المطلوب', formula: 'النبض = (الحد القصوي × الشدة) ÷ 100', steps: '(190 × 70) ÷ 100 = 13300 ÷ 100 = 133', result: '133 نبضة/دقيقة', tip: 'دەتوانیت سفرەکانی 190 و 70 لەگەڵ 100 لاببەیت: 19 × 7 = 133.' },
+          { badge: 'مثال تدريبي 4', problem: 'لاعب أقصى نبضه (185 ن/د)، المطلوب العمل بشدة (80%). احسب النبض.', givens: 'الحد القصوي = 185 ن/د | الشدة = 80%', required: 'النبض المطلوب', formula: 'النبض = (الحد القصوي × الشدة) ÷ 100', steps: '(185 × 80) ÷ 100 = 14800 ÷ 100 = 148', result: '148 نبضة/دقيقة', tip: 'پەیوەندییەکە ڕاستەوخۆیە (طردي): توندی کەمتر = لێدانی دڵ کەمتر.' }
         ]
       },
       {
         id: 'weight',
-        title: 'ثالثاً: حساب الشدة عن طريق المقاومة / الأوزان (Resistance / Weight)',
-        subtitle: 'تناسب طردي: الوزن المطلوب = (أحسن إنجاز × الشدة المطلوبة) ÷ 100.',
+        title: 'ثالثاً: حساب الشدة عن طريق المقاومة (الأوزان)',
+        subtitle: 'الوزن المطلوب = (أحسن إنجاز × الشدة المطلوبة) ÷ 100 — تناسب طردي.',
         theme: { border: 'border-amber-300', headerBg: 'linear-gradient(135deg, #b45309 0%, #f59e0b 100%)', badge: 'bg-amber-100 text-amber-800', soft: 'bg-amber-50 border-amber-200', final: 'bg-amber-600 text-white' },
         examples: [
-          {
-            badge: 'نموونەی مەلزەمە • مثال الملزمة ص11',
-            problem: 'أحسن إنجاز للاعب رفع أثقال (200 كغم) في النتر (100%). طلب المدرب أداء التمرين بشدة (70%). ما الوزن المطلوب؟',
-            givens: 'أحسن إنجاز = 200 كغم | الشدة المطلوبة = 70%',
-            required: 'الوزن المطلوب بالكيلوغرام',
-            formula: 'الوزن المطلوب = (أحسن إنجاز × الشدة المطلوبة) ÷ 100',
-            steps: '(200 × 70) ÷ 100 = 14000 ÷ 100 = 140',
-            result: '140 كغم',
-            tip: 'قانون المقاومة يطابق قانون النبض في التناسب الطردي.'
-          },
-          {
-            badge: 'نموونەی ڕاهێنان • شدة تحت القصوى',
-            problem: 'لاعب أحسن إنجازه في ضغط الصدر (120 كغم) (100%). المطلوب شدة (85%). احسب الوزن؟',
-            givens: 'أحسن إنجاز = 120 كغم | الشدة المطلوبة = 85%',
-            required: 'الوزن المطلوب عند 85%',
-            formula: 'الوزن المطلوب = (أحسن إنجاز × الشدة المطلوبة) ÷ 100',
-            steps: '(120 × 85) ÷ 100 = 10200 ÷ 100 = 102',
-            result: '102 كغم',
-            tip: '85% تسمى شدة تحت القصوى حسب تقسيم هارة المعتمد.'
-          },
-          {
-            badge: 'تدرج 3 شدات في وحدة واحدة',
-            problem: 'رباع أحسن إنجازه (160 كغم)، يريد التنفيذ بشدات متدرجة (60%، 75%، 90%). احسب الأوزان الثلاثة.',
-            givens: 'أحسن إنجاز = 160 كغم | الشدات = 60%، 75%، 90%',
-            required: 'الأوزان المطلوبة لكل شدة',
-            formula: 'الوزن = (160 × الشدة) ÷ 100',
-            steps: 'عند 60%: (160 × 60) ÷ 100 = 96 كغم<br>عند 75%: (160 × 75) ÷ 100 = 120 كغم<br>عند 90%: (160 × 90) ÷ 100 = 144 كغم',
-            result: '96 كغم ، 120 كغم ، 144 كغم',
-            tip: 'لاحظ كيف يزداد الوزن طردياً كلما ارتفعت نسبة الشدة.'
-          },
-          {
-            badge: 'فکری عەکسی / دکتۆر • إيجاد الشدة من الوزن',
-            problem: 'لاعب أقصى رفعة له (150 كغم)، ورفع في التمرين (120 كغم). ما نسبة الشدة؟',
-            givens: 'أحسن إنجاز = 150 كغم | الوزن المرفوع = 120 كغم',
-            required: 'نسبة الشدة المئوية (%)',
-            formula: 'الشدة (%) = (الوزن المرفوع × 100) ÷ أحسن إنجاز',
-            steps: '(120 × 100) ÷ 150 = 12000 ÷ 150 = 80%',
-            result: '80%',
-            tip: 'عند رفع وزن أقل من الأقصى نحصل على نسبة شدة أقل من 100%.'
-          }
+          { badge: 'مثال الملزمة ص11', problem: 'أحسن إنجاز للاعب رفع أثقال (200 كغم) في النتر (100%). طلب المدرب شدة (70%). ما الوزن المطلوب؟', givens: 'أحسن إنجاز = 200 كغم | الشدة = 70%', required: 'الوزن المطلوب', formula: 'الوزن = (أحسن إنجاز × الشدة) ÷ 100', steps: '(200 × 70) ÷ 100 = 14000 ÷ 100 = 140', result: '140 كغم', tip: 'یاسای قورسایی وەک یاسای لێدانی دڵ وایە (تناسب طردي).' },
+          { badge: 'مثال تدريبي 2', problem: 'أحسن إنجاز للاعب (150 كغم). احسب الوزن المطلوب بشدة (80%).', givens: 'أحسن إنجاز = 150 كغم | الشدة = 80%', required: 'الوزن المطلوب', formula: 'الوزن = (أحسن إنجاز × الشدة) ÷ 100', steps: '(150 × 80) ÷ 100 = 12000 ÷ 100 = 120', result: '120 كغم', tip: '15 × 8 = 120 كغم.' },
+          { badge: 'مثال تدريبي 3', problem: 'أحسن إنجاز للاعب (120 كغم). احسب الوزن المطلوب بشدة (75%).', givens: 'أحسن إنجاز = 120 كغم | الشدة = 75%', required: 'الوزن المطلوب', formula: 'الوزن = (أحسن إنجاز × الشدة) ÷ 100', steps: '(120 × 75) ÷ 100 = 9000 ÷ 100 = 90', result: '90 كغم', tip: '75% بەپێی هارا شدە متوسطة (70–80%)ـیە.' },
+          { badge: 'مثال تدريبي 4', problem: 'أحسن إنجاز للاعب (180 كغم). احسب الوزن المطلوب بشدة (65%).', givens: 'أحسن إنجاز = 180 كغم | الشدة = 65%', required: 'الوزن المطلوب', formula: 'الوزن = (أحسن إنجاز × الشدة) ÷ 100', steps: '(180 × 65) ÷ 100 = 11700 ÷ 100 = 117', result: '117 كغم', tip: '65% بەپێی هارا شدە تحت المتوسط (60–70%)ـیە.' }
         ]
       },
       {
         id: 'volume',
-        title: 'رابعاً: حساب حجم الحمل التدريبي (Training Volume)',
-        subtitle: 'الحجم يتكون من عدد التكرارات الكلي × مقدار التمرين، وعدد التكرارات الكلي × دوام المثير. فترات الراحة لا تُجمع مع دوام المثير!',
+        title: 'رابعاً: حساب حجم الحمل التدريبي (كمسافة وكفترة دوام المثير)',
+        subtitle: 'الراحة بين التكرارات/المجاميع لا تُحسب ضمن حجم المسافة أو زمن دوام المثير.',
         theme: { border: 'border-blue-300', headerBg: 'linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%)', badge: 'bg-blue-100 text-blue-800', soft: 'bg-blue-50 border-blue-200', final: 'bg-blue-600 text-white' },
         examples: [
-          {
-            badge: 'نموونەی مەلزەمە • مثال الملزمة ص12',
-            problem: '(2) مجموعة من (3 × 300م) بـ (44 ثانية)، (3 دقائق راحة بين التكرارات)، (15 دقيقة راحة بين المجاميع). احسب حجم الحمل.',
-            givens: 'المجاميع = 2 | التكرارات بالمجموعة = 3 | المسافة = 300م | الزمن = 44 ث',
-            required: 'حجم الحمل كمسافة وكفترة دوام المثير',
-            formula: 'العدد الكلي = المجاميع × التكرارات | المسافة = الكلي × المسافة | دوام المثير = الكلي × الزمن',
-            steps: 'العدد الكلي للتكرارات = 2 × 3 = 6 تكرارات<br>حجم الحمل كمسافة = 6 × 300 = 1800 متر<br>حجم دوام المثير = 6 × 44 = 264 ثانية',
-            result: '1800 متر | 264 ثانية (4 د و24 ث)',
-            tip: 'فخ امتحاني: أوقات الراحة (3 د و15 د) لا تدخل في حساب حجم الحمل أو دوام المثير!'
-          },
-          {
-            badge: 'نموونەی ڕاهێنان • جري بمجاميع أكبر',
-            problem: '(3) مجاميع من (4 × 200م) بـ (30 ثانية)، راحة 2 د بين التكرارات و10 د بين المجاميع. احسب الحجم الكلي.',
-            givens: 'المجاميع = 3 | التكرارات = 4 | المسافة = 200م | الزمن = 30 ث',
-            required: 'المسافة الكلية ودوام المثير الكلي',
-            formula: 'التكرار الكلي = 3 × 4 = 12 تكراراً',
-            steps: 'المسافة الكلية = 12 × 200 = 2400 متر<br>دوام المثير = 12 × 30 = 360 ثانية',
-            result: '2400 متر | 360 ثانية (6 دقائق)',
-            tip: 'لتحويل الثواني إلى دقائق نقسم على 60 (360 ÷ 60 = 6 دقائق).'
-          },
-          {
-            badge: 'نموونەی ڕاهێنان • مسافتين مختلفتين',
-            problem: 'نفذ سباح: مجموعة (4 × 50م) بـ 35 ثانية + مجموعة (2 × 100م) بـ 75 ثانية. احسب الحجم الكلي.',
-            givens: 'م1: (4 × 50م، 35 ث) | م2: (2 × 100م، 75 ث)',
-            required: 'الحجم الكلي (مسافة + دوام مثير)',
-            formula: 'نحسب حجم كل مجموعة على حدة ثم نجمع',
-            steps: 'م1: المسافة 4×50 = 200م | الزمن 4×35 = 140 ث<br>م2: المسافة 2×100 = 200م | الزمن 2×75 = 150 ث<br>المجموع: 200+200 = 400م | 140+150 = 290 ث',
-            result: '400 متر | 290 ثانية (4 د و50 ث)',
-            tip: 'عند اختلاف المسافات لا تضرب مباشرة؛ اجمع ناتج كل مجموعة.'
-          },
-          {
-            badge: 'مثال إضافي للتوسع • حجم حمل الأثقال بالكغم',
-            problem: 'لاعب رفع أثقال نفذ (3) مجاميع × (8) تكرارات بوزن (50 كغم). احسب الحجم الكلي.',
-            givens: 'المجاميع = 3 | التكرارات = 8 | الوزن = 50 كغم',
-            required: 'الحجم الكلي (الكمي بالكغم)',
-            formula: 'الحجم الكلي = المجاميع × التكرارات × الوزن',
-            steps: 'العدد الكلي للتكرارات = 3 × 8 = 24 تكراراً<br>الحجم الكلي = 24 × 50 = 1200 كغم',
-            result: '1200 كغم',
-            tip: 'مثال إضافي لتوضيح كيفية حساب الحجم الكمي في تدريبات الأثقال.'
-          }
+          { badge: 'مثال الملزمة ص12', problem: '(2) مجموعة من (3 × 300م) بـ (44 ثا)، راحة 3 د بين التكرارات و15 د بين المجاميع. احسب حجم الحمل.', givens: 'مجاميع = 2 | تكرارات = 3 | مسافة = 300م | زمن = 44 ثا', required: 'التكرارات الكلية، المسافة، دوام المثير', formula: 'التكرار الكلي = المجاميع × التكرارات', steps: 'التكرار الكلي = 2 × 3 = 6 تكرارات<br>حجم المسافة = 6 × 300 = 1800 متر<br>دوام المثير = 6 × 44 = 264 ثانية', result: '6 تكرارات | 1800م | 264 ثا', tip: 'فخ: کاتی پشوودان (3 خولەک و 15 خولەک) لە قەبارەدا هەژمار ناکرێت!' },
+          { badge: 'مثال تدريبي 2', problem: '(3) مجاميع × (4 × 200م) بـ (30 ثا). احسب الحجم الكلي.', givens: 'مجاميع = 3 | تكرارات = 4 | مسافة = 200م | زمن = 30 ثا', required: 'المسافة الكلية ودوام المثير', formula: 'الحجم = التكرار الكلي × (المسافة أو الزمن)', steps: 'التكرار الكلي = 3 × 4 = 12 تكراراً<br>المسافة = 12 × 200 = 2400 متر<br>دوام المثير = 12 × 30 = 360 ثانية', result: '12 تكراراً | 2400م | 360 ثا', tip: '360 چرکە دەکاتە 6 خولەک.' },
+          { badge: 'مثال تدريبي 3', problem: '(2) مجموعة × (5 × 100م) بـ (15 ثا). احسب الحجم الكلي.', givens: 'مجاميع = 2 | تكرارات = 5 | مسافة = 100م | زمن = 15 ثا', required: 'المسافة الكلية ودوام المثير', formula: 'الحجم = التكرار الكلي × (المسافة أو الزمن)', steps: 'التكرار الكلي = 2 × 5 = 10 تكرارات<br>المسافة = 10 × 100 = 1000 متر<br>دوام المثير = 10 × 15 = 150 ثانية', result: '10 تكرارات | 1000م | 150 ثا', tip: '150 چرکە دەکاتە 2 خولەک و 30 چرکە.' },
+          { badge: 'مثال تدريبي 4', problem: '(3) مجاميع × (3 × 400م) بـ (60 ثا). احسب الحجم الكلي.', givens: 'مجاميع = 3 | تكرارات = 3 | مسافة = 400م | زمن = 60 ثا', required: 'المسافة الكلية ودوام المثير', formula: 'الحجم = التكرار الكلي × (المسافة أو الزمن)', steps: 'التكرار الكلي = 3 × 3 = 9 تكرارات<br>المسافة = 9 × 400 = 3600 متر<br>دوام المثير = 9 × 60 = 540 ثانية', result: '9 تكرارات | 3600م | 540 ثا', tip: '540 چرکە دەکاتە 9 خولەک.' }
         ]
       },
       {
-        id: 'advanced',
-        title: 'خامساً: مسائل مركبة ومتقدمة (نموونەی تێکەڵاو و پێشکەوتوو بۆ تێگەیشتنی قووڵ)',
-        subtitle: 'ربط الشدة بالحجم والكثافة والجدول — أفكار امتحانية متقدمة (أمثلة مركبة إضافية).',
+        id: 'reverse',
+        title: 'خامساً: أسئلة عكسية (إيجاد نسبة الشدة % أو أحسن إنجاز 100%)',
+        subtitle: 'تُربط النتيجة الناتجة بتصنيف تقسيم هارة فقط (المعتمد في الامتحان).',
         theme: { border: 'border-violet-300', headerBg: 'linear-gradient(135deg, #5b21b6 0%, #8b5cf6 100%)', badge: 'bg-violet-100 text-violet-800', soft: 'bg-violet-50 border-violet-200', final: 'bg-violet-600 text-white' },
         examples: [
-          {
-            badge: 'أفكار دكتور • شدة الزمن + حجم الجري',
-            problem: 'عداء أحسن إنجازه في (100م) هو (10 ثوانٍ)، نفذ (2) مجموعة × (4 × 100م) بشدة (80%). احسب الزمن المطلوب وحجم الحمل.',
-            givens: 'أحسن إنجاز = 10 ث | الشدة = 80% | المجاميع = 2 × 4 × 100م',
-            required: 'الزمن المطلوب + المسافة الكلية + دوام المثير',
-            formula: 'الزمن = (10×100)÷80 | الحجم = التكرار الكلي × المسافة/الزمن',
-            steps: 'الزمن المطلوب للتكرار = (10 × 100) ÷ 80 = 12.5 ثانية<br>التكرارات الكلية = 2 × 4 = 8 تكرارات<br>المسافة الكلية = 8 × 100 = 800 م | دوام المثير = 8 × 12.5 = 100 ث',
-            result: '12.5 ث | 800 متر | 100 ثانية (1 د و40 ث)',
-            tip: 'في المسائل المركبة احسب الشدة أولاً لاستخراج زمن التكرار الواحد، ثم احسب الحجم.'
-          },
-          {
-            badge: 'أفكار دكتور • شدة الأوزان + حجم الأثقال',
-            problem: 'رباع أحسن إنجازه (200 كغم)، نفذ (3) مجاميع × (5) تكرارات بشدة (75%). احسب الوزن المستخدم والحجم الكلي بالكغم.',
-            givens: 'أحسن إنجاز = 200 كغم | الشدة = 75% | 3 × 5 تكرارات',
-            required: 'الوزن المستخدم + الحجم الكلي بالكغم',
-            formula: 'الوزن = (200×75)÷100 | الحجم = 3 × 5 × الوزن',
-            steps: 'الوزن المستخدم = (200 × 75) ÷ 100 = 150 كغم<br>الحجم الكلي = 15 × 150 = 2250 كغم',
-            result: '150 كغم | الحجم الكلي = 2250 كغم',
-            tip: 'تمثل هذه الطريقة أساس تخطيط أحمال القوة في وحدات التدريب.'
-          },
-          {
-            badge: 'أفكار دكتور • قراءة جدول هارة + حساب النبض',
-            problem: 'رياضي أقصى نبضه (200 نبضة/دقيقة)، طلب منه المدرب العمل ضمن "شدة تحت القصوى" عند هارة. احسب مدى النبض.',
-            givens: 'الحد القصوي = 200 ن/د | شدة تحت القصوى عند هارة = 80%–90%',
-            required: 'مدى نبضات القلب المطلوب',
-            formula: 'النبض = (200 × الشدة) ÷ 100',
-            steps: 'من جدول هارة: تحت القصوى = 80% – 90%<br>عند 80%: (200 × 80) ÷ 100 = 160 ن/د<br>عند 90%: (200 × 90) ÷ 100 = 180 ن/د',
-            result: '160 – 180 نبضة/دقيقة',
-            tip: 'احفظ أسماء نطاقات هارة بدقة لأنها قد تأتي مدمجة مع مسألة نبض أو وزن.'
-          },
-          {
-            badge: 'توضيح كثافة الحمل • العمل مقابل الراحة',
-            problem: 'في مثال الملزمة (2 مجموعة × 3×300م بـ 44 ث، راحة 3 د بين التكرارات و15 د بين المجاميع)، احسب زمن العمل مقابل زمن الراحة الكلي.',
-            givens: '6 تكرارات × 44 ث | راحة بين التكرارات = 3 د | بين المجموعتين = 15 د',
-            required: 'نسبة العلاقة بين العمل والراحة (كثافة الحمل)',
-            formula: 'عدد الراحات داخل المجموعة = (عدد التكرارات − 1)',
-            steps: 'دوام العمل (المثير) = 6 × 44 = 264 ثانية<br>راحات التكرارات = 2 مجموعة × (3−1) = 4 راحات × 3 د = 12 دقيقة<br>راحة بين المجموعتين = (2−1) × 15 د = 15 دقيقة<br>إجمالي الراحة = 12 + 15 = 27 دقيقة = 1620 ثانية',
-            result: 'العمل : الراحة = 264 : 1620 ≈ 1 : 6.1',
-            tip: 'مثال توضيحي إضافي لفهم معنى كثافة الحمل (العلاقة المتبادلة بين العمل والراحة).'
-          }
+          { badge: 'وزن ← شدة %', problem: 'أحسن إنجاز لربّاع (160 كغم)، تمرن بوزن (120 كغم). ما نسبة الشدة؟', givens: 'أحسن إنجاز = 160 كغم | وزن التمرين = 120 كغم', required: 'نسبة الشدة %', formula: 'الشدة% = (الوزن × 100) ÷ أحسن إنجاز', steps: '(120 × 100) ÷ 160 = 12000 ÷ 160 = 75%', result: '75% (شدة متوسطة حسب هارة 70–80%)', tip: 'لە دۆزینەوەی ڕێژەی توندی بۆ قورسایی، 100 لە سەرەوەیە.' },
+          { badge: 'نبض ← شدة %', problem: 'نبض أقصى (200 ن/د)، تمرن بنبض (170 ن/د). ما نسبة الشدة؟', givens: 'الحد القصوي = 200 ن/د | النبض = 170 ن/د', required: 'نسبة الشدة %', formula: 'الشدة% = (النبض × 100) ÷ الحد القصوي', steps: '(170 × 100) ÷ 200 = 17000 ÷ 200 = 85%', result: '85% (شدة تحت القصوى حسب هارة 80–90%)', tip: '170 ÷ 2 = 85%.' },
+          { badge: 'زمن ← شدة %', problem: 'أحسن إنجاز في 100م هو (12 ثا)، قطعها بالتمرين بـ (16 ثا). ما نسبة الشدة؟', givens: 'أحسن إنجاز = 12 ثا | زمن التمرين = 16 ثا', required: 'نسبة الشدة %', formula: 'الشدة% = (أحسن إنجاز × 100) ÷ زمن التمرين', steps: '(12 × 100) ÷ 16 = 1200 ÷ 16 = 75%', result: '75% (شدة متوسطة حسب هارة 70–80%)', tip: 'لە کاتدا باشترین ئەنجام هەمیشە لە سەرەوەیە.' },
+          { badge: 'إيجاد أحسن إنجاز 100%', problem: 'رفع لاعب (135 كغم) وهو يمثل (90%) من شدته القصوى. ما أحسن إنجاز (100%)؟', givens: 'الوزن = 135 كغم | النسبة = 90%', required: 'أحسن إنجاز (100%)', formula: 'أحسن إنجاز = (الوزن × 100) ÷ النسبة%', steps: '(135 × 100) ÷ 90 = 13500 ÷ 90 = 150', result: '150 كغم', tip: 'دڵنیاکردنەوە: 90% ی 150 دەکاتە 135 كغم.' }
         ]
       }
     ];
 
     // STATE
     let state = {
-      questions: [], // [{ id, tier, q, note, options: [4], correctIdx }]
-      answers: {},   // { qId: chosenIdx }
+      questions: [],
+      answers: {},
       revealAll: false,
       filter: 'all',
       search: '',
       mathCollapsed: {},
     };
 
-    function showToast(msg, icon = '✅') {
-      const t = document.getElementById('toast');
+    function showNotice(msg) {
+      const box = document.getElementById('toast-inline');
       document.getElementById('toast-text').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
-      t.classList.remove('opacity-0', '-translate-y-2');
-      t.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        t.classList.add('opacity-0', '-translate-y-2');
-        t.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
+      box.classList.remove('hidden');
+      clearTimeout(window.__noticeTimer);
+      window.__noticeTimer = setTimeout(() => box.classList.add('hidden'), 3200);
     }
 
     function shuffleArr(arr) {
@@ -730,10 +533,8 @@
       return a;
     }
 
-    // Build strictly balanced target indices (exact 25 أ, 25 ب, 25 ج, 25 د)
-    // Evenly spread per tier, with NO consecutive run of more than 2 identical letters.
     function generateBalancedTargets(counts) {
-      let pool = [];
+      const pool = [];
       for (let i = 0; i < 4; i++) {
         for (let k = 0; k < counts[i]; k++) pool.push(i);
       }
@@ -752,11 +553,11 @@
     }
 
     function buildBalancedQuestions() {
-      // Exact totals across tiers:
+      // Exact totals:
       // very_important (30): 8, 8, 7, 7
       // important (30):      7, 7, 8, 8
       // medium (24):         6, 6, 6, 6
-      // normal (16):         4, 4, 4, 2 (+ 2 fixed custom Qs at index 3 'د' => 4, 4, 4, 4!)
+      // normal (16):         4, 4, 4, 2 (+ Q97 & Q100 fixed at 'د' => 4, 4, 4, 4)
       // SUM:                25,25,25,25
       const tierTargets = {
         very_important: generateBalancedTargets([8, 8, 7, 7]),
@@ -847,20 +648,19 @@
       document.getElementById('stat-wrong').textContent = wrong;
       document.getElementById('stat-pct').textContent = pct + '%';
 
-      const revBtn = document.getElementById('btn-reveal');
-      revBtn.textContent = state.revealAll
-        ? 'شاردنەوەی وەڵامەکان / إخفاء الإجابات'
-        : 'پیشاندانی هەموو وەڵامەکان / إظهار الإجابات';
+      document.getElementById('btn-reveal').textContent = state.revealAll
+        ? 'شاردنەوەی هەموو وەڵامەکان'
+        : 'دەرخستنی هەموو وەڵامەکان';
     }
 
     function renderFilterPills() {
       const wrongCount = state.questions.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correctIdx).length;
       const pills = [
-        { id: 'all', label: `هەمووی (100)`, activeCls: 'bg-slate-900 text-white border-slate-900' },
-        { id: 'very_important', label: `زۆر گرنگ (30)`, activeCls: 'bg-rose-600 text-white border-rose-600' },
-        { id: 'important', label: `گرنگ (30)`, activeCls: 'bg-amber-600 text-white border-amber-600' },
-        { id: 'medium', label: `مامناوەند (24)`, activeCls: 'bg-blue-600 text-white border-blue-600' },
-        { id: 'normal', label: `ئاسایی (16)`, activeCls: 'bg-emerald-600 text-white border-emerald-600' },
+        { id: 'all', label: 'هەمووی (100)', activeCls: 'bg-slate-900 text-white border-slate-900' },
+        { id: 'very_important', label: 'زۆر گرنگ (30)', activeCls: 'bg-rose-600 text-white border-rose-600' },
+        { id: 'important', label: 'گرنگ (30)', activeCls: 'bg-amber-600 text-white border-amber-600' },
+        { id: 'medium', label: 'مامناوەند (24)', activeCls: 'bg-blue-600 text-white border-blue-600' },
+        { id: 'normal', label: 'ئاسایی (16)', activeCls: 'bg-emerald-600 text-white border-emerald-600' },
         { id: 'wrong', label: `هەڵەکانم (${wrongCount})`, activeCls: 'bg-red-700 text-white border-red-700' },
       ];
 
@@ -890,7 +690,7 @@
       saveState();
       updateStats();
       renderMCQs();
-      showToast(state.revealAll ? 'تم إظهار جميع الإجابات والتفسيرات' : 'تم إخفاء الإجابات المكشوفة', '👁️');
+      showNotice(state.revealAll ? 'هەموو وەڵامەکان دەرخران ✅' : 'وەڵامەکان شاردرانەوە');
     }
 
     function shuffleAndBalanceAll() {
@@ -902,7 +702,7 @@
       updateStats();
       renderFilterPills();
       renderMCQs();
-      showToast('تم تێکەڵکردنی شوێنی وەڵامەکان مع الحفاظ على توازن 25/25/25/25!', '🔀');
+      showNotice('شوێنی وەڵامەکان تێکەڵکران و هاوسەنگی 25/25/25/25 پارێزرا 🔀');
     }
 
     function resetQuiz() {
@@ -915,7 +715,7 @@
       updateStats();
       renderFilterPills();
       renderMCQs();
-      showToast('تم تصفير الاختبار، بالتوفيق في المحاولة الجديدة!', '🔄');
+      showNotice('هەموو هەڵبژاردنەکان سڕدرانەوە 🔄');
     }
 
     function renderMCQs() {
@@ -975,7 +775,7 @@
 
             ${isLocked ? `
               <div class="rounded-2xl px-3.5 py-2 text-xs font-bold ${chosen === undefined ? 'bg-indigo-50 text-indigo-800 border border-indigo-200' : (chosen === q.correctIdx ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-800 border border-red-200')}">
-                ${chosen === undefined ? '💡 ' : (chosen === q.correctIdx ? '✅ ڕاستە / صحيح: ' : '❌ فخ / السبب: ')}${q.note}
+                ${chosen === undefined ? '💡 ' : (chosen === q.correctIdx ? '✅ ڕاستە / صحيح: ' : '❌ هەڵەیە / السبب: ')}${q.note}
               </div>
             ` : ''}
           </article>`;
@@ -984,11 +784,9 @@
         return `
         <section class="space-y-4">
           <div class="rounded-3xl p-4 sm:p-5 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 print-card" style="background: ${tier.banner};">
-            <div>
-              <h2 class="text-lg sm:text-xl font-black">${tier.label} — ${tier.ar}</h2>
-            </div>
+            <h2 class="text-lg sm:text-xl font-black">${tier.label} — ${tier.ar}</h2>
             <span class="self-start sm:self-center px-3.5 py-1 rounded-full bg-white/20 text-xs font-black border border-white/25">
-              ${items.length} سؤال
+              ${items.length} پرسیار
             </span>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -997,8 +795,8 @@
         </section>`;
       }).join('');
 
-      container.innerHTML = html || `<div class="text-center py-12 bg-white rounded-3xl border border-dashed border-slate-300 text-slate-500 font-bold">لا توجد أسئلة مطابقة للبحث أو الفلتر الحالي.</div>`;
-      document.getElementById('visible-count-badge').textContent = `عرض ${totalShown} من أصل 100 سؤال`;
+      container.innerHTML = html || `<div class="text-center py-12 bg-white rounded-3xl border border-dashed border-slate-300 text-slate-500 font-bold">هیچ پرسیارێک نەدۆزرایەوە.</div>`;
+      document.getElementById('visible-count-badge').textContent = `پیشاندانی ${totalShown} لە 100 پرسیار`;
     }
 
     function toggleMathGroup(id) {
@@ -1006,25 +804,23 @@
       const body = document.getElementById(`math-body-${id}`);
       const btn = document.getElementById(`math-btn-${id}`);
       if (body) body.classList.toggle('collapsed', state.mathCollapsed[id]);
-      if (btn) btn.textContent = state.mathCollapsed[id] ? 'پیشاندانی شیکارەکان / إظهار الحلول' : 'شاردنەوەی وەڵامەکان بۆ ڕاهێنان / إخفاء الحلول للتدريب';
+      if (btn) btn.textContent = state.mathCollapsed[id] ? 'پیشاندانی شیکارەکان' : 'شاردنەوەی وەڵامەکان';
     }
 
     function renderMathGroups() {
       const container = document.getElementById('math-groups-container');
       container.innerHTML = MATH_GROUPS.map(grp => `
         <div class="bg-white rounded-3xl border-2 ${grp.theme.border} shadow-card overflow-hidden print-card">
-          <!-- Group Header -->
           <div class="p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: ${grp.theme.headerBg};">
             <div>
               <h3 class="text-base sm:text-xl font-black">${grp.title}</h3>
               <p class="text-xs sm:text-sm text-white/90 mt-1 font-medium">${grp.subtitle}</p>
             </div>
             <button id="math-btn-${grp.id}" onclick="toggleMathGroup('${grp.id}')" class="no-print shrink-0 px-3.5 py-2 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 text-xs font-extrabold transition">
-              شاردنەوەی وەڵامەکان بۆ ڕاهێنان / إخفاء الحلول للتدريب
+              شاردنەوەی وەڵامەکان
             </button>
           </div>
 
-          <!-- 4 Worked Examples -->
           <div id="math-body-${grp.id}" class="math-body">
             <div class="math-body-inner p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 bg-slate-50/60">
               ${grp.examples.map((ex, i) => `
@@ -1048,7 +844,7 @@
                       ${ex.formula}
                     </div>
                     <div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200 leading-7">
-                      <strong class="text-slate-700">4. التعويض والحساب:</strong><br/>${ex.steps}
+                      <strong class="text-slate-700">4. الحل هەنگاو بە هەنگاو:</strong><br/>${ex.steps}
                     </div>
                     <div class="rounded-xl p-3 font-black text-sm text-center shadow-sm ${grp.theme.final}">
                       5. الناتج النهائي: ${ex.result}
@@ -1065,7 +861,6 @@
       `).join('');
     }
 
-    // INIT
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       updateDistributionBadge();
@@ -1081,4 +876,5 @@
     });
   </script>
 </body>
-          </html>
+</html>
+```
